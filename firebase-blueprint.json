@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "PrayerScheduleItem": {
+      "title": "PrayerScheduleItem",
+      "description": "A Masjid prayer container (daily prayer, Jummah, or Eid) holding Adhan timing and one or more Jamaat timings.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name of the prayer (e.g., Fajr, Jummah, Eid-ul-Fitr).",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "arabicLabel": {
+          "type": "string",
+          "description": "Optional Arabic title for the prayer card.",
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "enum": ["daily", "jummah", "eid", "special"],
+          "description": "Prayer classification used for grouping and display."
+        },
+        "adhan": {
+          "type": "string",
+          "description": "Formatted Adhan time string (e.g., 05:15 AM or --:--).",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "jamaats": {
+          "type": "array",
+          "description": "Ordered list of Jamaat objects ({ label, time }) rendered inside the same prayer container."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric ordering index for rendering prayer cards."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the authorized admin or Moazzin who updated the record.",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": ["name", "arabicLabel", "category", "adhan", "jamaats", "sortOrder", "updatedAt", "updatedBy"]
+    },
+    "LeadershipProfile": {
+      "title": "LeadershipProfile",
+      "description": "Editable profile card for Masjid Imam/Moulana or Moazzin Sahab shown on the Home page.",
+      "type": "object",
+      "properties": {
+        "roleTitle": {
+          "type": "string",
+          "description": "Role label shown above the name (e.g., Moulana Sahab · Imam & Khateeb).",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the Imam or Moazzin.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "age": {
+          "type": "string",
+          "description": "Age display text (e.g., 44 Years).",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "duty": {
+          "type": "string",
+          "description": "Primary responsibility summary (e.g., Daily Salah & Jummah).",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short respectful biography displayed on the Home card.",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Relative asset path or HTTPS image URL for the circular portrait.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric ordering index."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the authorized admin or Moazzin who updated the profile.",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": ["roleTitle", "name", "age", "duty", "bio", "photoUrl", "sortOrder", "updatedAt", "updatedBy"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public Masjid contact, Google Maps link, and social media links managed from the Admin Panel.",
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "Masjid physical street address.",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "description": "Formatted public contact and WhatsApp inquiry mobile number.",
+          "minLength": 5,
+          "maxLength": 32
+        },
+        "email": {
+          "type": "string",
+          "description": "Public Masjid contact email address or placeholder text.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "description": "Google Maps directions or location link (optional).",
+          "maxLength": 500
+        },
+        "facebookUrl": {
+          "type": "string",
+          "description": "Official Facebook page URL (optional).",
+          "maxLength": 300
+        },
+        "instagramUrl": {
+          "type": "string",
+          "description": "Official Instagram profile URL (optional).",
+          "maxLength": 300
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "description": "Official YouTube channel URL (optional).",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest settings update."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the authorized admin or Moazzin who updated site settings.",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": ["address", "whatsappNumber", "email", "googleMapsUrl", "facebookUrl", "instagramUrl", "youtubeUrl", "updatedAt", "updatedBy"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Masjid admin or Moazzin user record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Human-readable role label (e.g., Moazzin Sahab).",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "description": "Authorized user email address for committee reference.",
+          "maxLength": 120
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        },
+        "addedBy": {
+          "type": "string",
+          "description": "UID of the admin who granted access.",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": ["label", "email", "addedAt", "addedBy"]
+    }
+  },
+  "firestore": {
+    "/prayers/{prayerId}": {
+      "schema": { "$ref": "#/entities/PrayerScheduleItem" },
+      "description": "Publicly readable prayer timetable documents (including multi-Jamaat Jummah and Eid prayers) editable only by authorized Masjid admins."
+    },
+    "/leadership/{memberId}": {
+      "schema": { "$ref": "#/entities/LeadershipProfile" },
+      "description": "Publicly readable Home page Imam and Moazzin profile documents editable only by authorized Masjid admins."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Publicly readable Masjid contact, Google Maps, and social link configuration editable only by authorized Masjid admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin/Moazzin authorization registry keyed by Firebase Auth UID; readable and writable strictly by existing admins."
+    }
+  }
+}

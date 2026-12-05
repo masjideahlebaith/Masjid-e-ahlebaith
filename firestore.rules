@@ -1,0 +1,173 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------------
+    // Global Hardened Helpers
+    // ------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn() && request.auth.token.email == 'mushahidsaifee5@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ------------------------------------------------------------------------
+    // Entity Validation Blueprints (Synchronized with firebase-blueprint.json)
+    // ------------------------------------------------------------------------
+    function isValidJamaatEntry(entry) {
+      return entry is map
+        && entry.keys().hasAll(['label', 'time'])
+        && entry.keys().hasOnly(['label', 'time'])
+        && entry.label is string && entry.label.size() >= 1 && entry.label.size() <= 40
+        && entry.time is string && entry.time.size() >= 1 && entry.time.size() <= 30;
+    }
+
+    function isValidPrayer(data) {
+      return data.keys().hasAll([
+          'name', 'arabicLabel', 'category', 'adhan', 'jamaats', 'sortOrder', 'updatedAt', 'updatedBy'
+        ])
+        && data.keys().hasOnly([
+          'name', 'arabicLabel', 'category', 'adhan', 'jamaats', 'sortOrder', 'updatedAt', 'updatedBy'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 60
+        && data.arabicLabel is string && data.arabicLabel.size() <= 60
+        && data.category in ['daily', 'jummah', 'eid', 'special']
+        && data.adhan is string && data.adhan.size() >= 1 && data.adhan.size() <= 30
+        && data.jamaats is list && data.jamaats.size() >= 1 && data.jamaats.size() <= 6
+        && isValidJamaatEntry(data.jamaats[0])
+        && (data.jamaats.size() < 2 || isValidJamaatEntry(data.jamaats[1]))
+        && (data.jamaats.size() < 3 || isValidJamaatEntry(data.jamaats[2]))
+        && (data.jamaats.size() < 4 || isValidJamaatEntry(data.jamaats[3]))
+        && (data.jamaats.size() < 5 || isValidJamaatEntry(data.jamaats[4]))
+        && (data.jamaats.size() < 6 || isValidJamaatEntry(data.jamaats[5]))
+        && data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 1000
+        && data.updatedAt == request.time
+        && data.updatedBy == request.auth.uid;
+    }
+
+    function isValidLeadershipProfile(data) {
+      return data.keys().hasAll([
+          'roleTitle', 'name', 'age', 'duty', 'bio', 'photoUrl', 'sortOrder', 'updatedAt', 'updatedBy'
+        ])
+        && data.keys().hasOnly([
+          'roleTitle', 'name', 'age', 'duty', 'bio', 'photoUrl', 'sortOrder', 'updatedAt', 'updatedBy'
+        ])
+        && data.roleTitle is string && data.roleTitle.size() >= 2 && data.roleTitle.size() <= 80
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.age is string && data.age.size() >= 1 && data.age.size() <= 30
+        && data.duty is string && data.duty.size() >= 2 && data.duty.size() <= 80
+        && data.bio is string && data.bio.size() >= 5 && data.bio.size() <= 400
+        && data.photoUrl is string && data.photoUrl.size() >= 1 && data.photoUrl.size() <= 500
+        && data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 100
+        && data.updatedAt == request.time
+        && data.updatedBy == request.auth.uid;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'address', 'whatsappNumber', 'email', 'googleMapsUrl', 'facebookUrl', 'instagramUrl', 'youtubeUrl', 'updatedAt', 'updatedBy'
+        ])
+        && data.keys().hasOnly([
+          'address', 'whatsappNumber', 'email', 'googleMapsUrl', 'facebookUrl', 'instagramUrl', 'youtubeUrl', 'updatedAt', 'updatedBy'
+        ])
+        && data.address is string && data.address.size() >= 2 && data.address.size() <= 240
+        && data.whatsappNumber is string && data.whatsappNumber.size() >= 5 && data.whatsappNumber.size() <= 32
+        && data.email is string && data.email.size() >= 2 && data.email.size() <= 120
+        && data.googleMapsUrl is string && data.googleMapsUrl.size() <= 500
+        && data.facebookUrl is string && data.facebookUrl.size() <= 300
+        && data.instagramUrl is string && data.instagramUrl.size() <= 300
+        && data.youtubeUrl is string && data.youtubeUrl.size() <= 300
+        && data.updatedAt == request.time
+        && data.updatedBy == request.auth.uid;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['label', 'email', 'addedAt', 'addedBy'])
+        && data.keys().hasOnly(['label', 'email', 'addedAt', 'addedBy'])
+        && data.label is string && data.label.size() >= 2 && data.label.size() <= 80
+        && data.email is string && data.email.size() <= 120
+        && data.addedAt == request.time
+        && data.addedBy == request.auth.uid;
+    }
+
+    // ------------------------------------------------------------------------
+    // Startup Connection Probe Document (Read-Only)
+    // ------------------------------------------------------------------------
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // ------------------------------------------------------------------------
+    // Public Masjid Content Collections (Admin/Moazzin Write-Protected)
+    // ------------------------------------------------------------------------
+    match /prayers/{prayerId} {
+      allow list: if true;
+      allow get: if isValidId(prayerId);
+      allow create: if isSignedIn() && isValidId(prayerId) && isValidPrayer(incoming()) && isAdmin();
+      allow update: if isSignedIn() && isValidId(prayerId) && isValidPrayer(incoming()) && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'arabicLabel', 'category', 'adhan', 'jamaats', 'sortOrder', 'updatedAt', 'updatedBy'
+        ]);
+      allow delete: if isSignedIn() && isValidId(prayerId) && isAdmin();
+    }
+
+    match /leadership/{memberId} {
+      allow list: if true;
+      allow get: if isValidId(memberId);
+      allow create: if isSignedIn() && isValidId(memberId) && isValidLeadershipProfile(incoming()) && isAdmin();
+      allow update: if isSignedIn() && isValidId(memberId) && isValidLeadershipProfile(incoming()) && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'roleTitle', 'name', 'age', 'duty', 'bio', 'photoUrl', 'sortOrder', 'updatedAt', 'updatedBy'
+        ]);
+      allow delete: if isSignedIn() && isValidId(memberId) && isAdmin();
+    }
+
+    match /siteSettings/{settingId} {
+      allow list: if true;
+      allow get: if isValidId(settingId);
+      allow create: if isSignedIn() && isValidId(settingId) && isValidSiteSettings(incoming()) && isAdmin();
+      allow update: if isSignedIn() && isValidId(settingId) && isValidSiteSettings(incoming()) && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'address', 'whatsappNumber', 'email', 'googleMapsUrl', 'facebookUrl', 'instagramUrl', 'youtubeUrl', 'updatedAt', 'updatedBy'
+        ]);
+      allow delete: if false;
+    }
+
+    // ------------------------------------------------------------------------
+    // Authorized Admin & Moazzin Access Registry (PII Isolated, Admin Only)
+    // ------------------------------------------------------------------------
+    match /admins/{adminUid} {
+      allow list: if isAdmin();
+      allow get: if isValidId(adminUid) && ((isSignedIn() && request.auth.uid == adminUid) || isAdmin());
+      allow create: if isSignedIn() && isValidId(adminUid) && isValidAdminUser(incoming()) && isAdmin();
+      allow update: if isSignedIn() && isValidId(adminUid) && isValidAdminUser(incoming()) && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'email', 'addedAt', 'addedBy']);
+      allow delete: if isSignedIn() && isValidId(adminUid) && isAdmin() && adminUid != request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Masjid-E-Ahle Bait",
+  "description": "Official single-page website for Masjid-E-Ahle Bait — a place of worship, peace, faith, and community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

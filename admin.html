@@ -1,0 +1,3358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Moazzin Portal — Masjid-E-Ahle Bait</title>
+    <meta
+      name="description"
+      content="Moazzin & Admin Portal for Masjid-E-Ahle Bait. Manage daily prayers, Jummah & Eid multi-Jamaat timings, Imam & Moazzin profiles, and Masjid contact links."
+    />
+    <meta name="theme-color" content="#064E3B" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Combined Inline Stylesheet (Single-File Admin Panel) -->
+    <style>
+/* ==========================================================================
+   MASJID-E-AHLE BAIT — DESIGN SYSTEM & STYLESHEET
+   Pure CSS3 using Custom Properties, Grid, Flexbox, and Compositor Animations
+   ========================================================================== */
+
+:root {
+  /* Primary Palette */
+  --color-emerald-deep: #064e3b;
+  --color-emerald-rich: #0b6b4b;
+  --color-forest-dark: #082f25;
+
+  /* Secondary Palette */
+  --color-ivory: #f8f5ec;
+  --color-cream: #efe9d8;
+  --color-white: #ffffff;
+
+  /* Accent Colors */
+  --color-gold: #c6a15b;
+  --color-gold-hover: #b48e48;
+  --color-champagne: #d9c49a;
+
+  /* Text & Neutral Tokens */
+  --color-charcoal: #202923;
+  --color-muted-gray: #777d76;
+  --color-text-secondary: #4c564f;
+  --color-border-subtle: rgba(6, 78, 59, 0.12);
+  --color-border-gold: rgba(198, 161, 91, 0.34);
+  --color-border-light: rgba(217, 196, 154, 0.22);
+
+  /* Semantic Feedback */
+  --color-error: #9e2a2b;
+  --color-error-bg: #fdf2f2;
+  --color-success: #0b6b4b;
+  --color-success-bg: #eef7f3;
+  --color-info-bg: #f3efe3;
+
+  /* Typography */
+  --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-arabic: "Amiri", Georgia, serif;
+
+  /* Spacing & Layout */
+  --container-max: min(92vw, 1380px);
+  --container-pad: clamp(1rem, 3.5vw, 2.5rem);
+  --section-pad-y: clamp(4rem, 7.5vw, 6.75rem);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-arch: clamp(120px, 28vw, 200px) clamp(120px, 28vw, 200px) 14px 14px;
+
+  /* Elevation & Shadows */
+  --shadow-soft: 0 10px 30px rgba(8, 47, 37, 0.06);
+  --shadow-lift: 0 18px 42px rgba(8, 47, 37, 0.11);
+  --shadow-nav: 0 6px 24px rgba(8, 47, 37, 0.08);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 180ms var(--ease-out-expo);
+  --transition-med: 380ms var(--ease-out-expo);
+  --transition-slow: 700ms var(--ease-out-expo);
+
+  /* Header & Mobile App Bar Heights (Mobile-First: keeps sticky surfaces <= 15% height) */
+  --header-height: 54px;
+  --bottom-nav-height: 60px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 76px;
+  }
+}
+
+/* ==========================================================================
+   BASE RESET & ACCESSIBILITY
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-charcoal);
+  background-color: var(--color-ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body.splash-active,
+body.lightbox-open,
+body.menu-open,
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  background-color: rgba(198, 161, 91, 0.14);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-forest-dark);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SHARED LAYOUT & TYPOGRAPHY PRIMITIVES
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.app-main {
+  min-height: 75svh;
+}
+
+.app-page[hidden] {
+  display: none !important;
+}
+
+body.has-navigated .app-page.is-active {
+  animation: pageFadeIn 320ms var(--ease-out-expo) both;
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(2.75rem, 6vw, 5.5rem);
+  scroll-margin-top: calc(var(--header-height) - 4px);
+}
+
+.page-top-padded {
+  padding-top: calc(var(--header-height) + clamp(2rem, 4.5vw, 3.25rem));
+}
+
+/* Inner Page Top Hero Banner (Preserves Masjid Exterior Sky & Minaret Image) */
+.page-hero-strip {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(250px, 38vw, 390px);
+  padding-top: calc(var(--header-height) + clamp(3rem, 7vw, 5.5rem));
+  padding-bottom: clamp(1.65rem, 3.5vw, 2.5rem);
+  background-color: var(--color-forest-dark);
+  color: var(--color-ivory);
+  border-bottom: 1.5px solid var(--color-gold);
+  overflow: hidden;
+}
+
+.page-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.page-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% top;
+}
+
+.page-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 47, 37, 0.2) 0%,
+    rgba(8, 47, 37, 0.36) 45%,
+    rgba(8, 47, 37, 0.88) 100%
+  );
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 14px rgba(4, 24, 18, 0.72);
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(217, 196, 154, 0.92);
+}
+
+.breadcrumb a {
+  color: var(--color-champagne);
+  padding-block: 0.35rem;
+  transition: color var(--transition-fast);
+}
+
+.breadcrumb a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.breadcrumb-light {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.page-banner-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--color-white);
+}
+
+.page-banner-subtitle {
+  margin: 0.45rem 0 0;
+  max-width: 42rem;
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  color: rgba(248, 245, 236, 0.9);
+  line-height: 1.65;
+}
+
+.page-next-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.section-header {
+  max-width: 44rem;
+  margin-inline: auto;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  text-align: center;
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-emerald-rich);
+  margin-bottom: 0.65rem;
+}
+
+.section-label-gold {
+  color: var(--color-champagne);
+}
+
+.section-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-forest-dark);
+  text-wrap: balance;
+}
+
+.section-heading-light {
+  color: var(--color-ivory);
+}
+
+.section-intro {
+  margin: 1rem auto 0;
+  max-width: 38rem;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+.section-intro-light {
+  color: rgba(248, 245, 236, 0.84);
+}
+
+/* Decorative Gold Divider */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-block: 1.35rem;
+  color: var(--color-gold);
+  max-width: 15rem;
+}
+
+.gold-divider-centered {
+  margin-inline: auto;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(198, 161, 91, 0.75),
+    transparent
+  );
+}
+
+.divider-star {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0.8rem 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover .btn-icon {
+  transform: translateX(3px);
+}
+
+.btn-gold {
+  background-color: var(--color-gold);
+  color: var(--color-forest-dark);
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 24px rgba(198, 161, 91, 0.25);
+}
+
+.btn-gold:hover {
+  background-color: var(--color-champagne);
+  border-color: var(--color-champagne);
+}
+
+.btn-outline-light {
+  background-color: rgba(8, 47, 37, 0.35);
+  color: var(--color-ivory);
+  border-color: rgba(217, 196, 154, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(248, 245, 236, 0.14);
+  border-color: var(--color-champagne);
+}
+
+.btn-emerald {
+  background-color: var(--color-emerald-deep);
+  color: var(--color-ivory);
+  border-color: var(--color-emerald-deep);
+  box-shadow: 0 8px 22px rgba(6, 78, 59, 0.18);
+}
+
+.btn-emerald:hover {
+  background-color: var(--color-emerald-rich);
+  border-color: var(--color-emerald-rich);
+}
+
+.btn-outline-emerald {
+  background-color: var(--color-ivory);
+  color: var(--color-emerald-deep);
+  border-color: var(--color-border-gold);
+}
+
+.btn-outline-emerald:hover {
+  background-color: var(--color-cream);
+  border-color: var(--color-gold);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ==========================================================================
+   STICKY NAVIGATION BAR & COPY UID BUTTON
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 47, 37, 0.55) 0%,
+    rgba(8, 47, 37, 0) 100%
+  );
+  color: var(--color-ivory);
+  border: none;
+  border-bottom: none;
+  transition:
+    background-color var(--transition-med),
+    color var(--transition-med),
+    box-shadow var(--transition-med);
+}
+
+.site-header.is-scrolled,
+.site-header.is-solid {
+  background: none;
+  background-color: rgba(248, 245, 236, 0.96);
+  color: var(--color-charcoal);
+  border: none;
+  border-bottom: none;
+  box-shadow: var(--shadow-nav);
+  backdrop-filter: blur(10px);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.brand-emblem {
+  width: clamp(26px, 2.8vw, 34px);
+  height: clamp(26px, 2.8vw, 34px);
+  color: var(--color-champagne);
+  transition: color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.site-header.is-scrolled .brand-emblem,
+.site-header.is-solid .brand-emblem {
+  color: var(--color-emerald-deep);
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.btn-copy-upi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-emerald-deep);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.btn-copy-upi:hover {
+  background-color: var(--color-emerald-deep);
+  border-color: var(--color-emerald-deep);
+  color: var(--color-ivory);
+}
+
+/* Contact Form Fields */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.15rem;
+}
+
+.form-field label {
+  margin-bottom: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-forest-dark);
+}
+
+.required-mark {
+  color: var(--color-error);
+}
+
+.optional-mark {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.95rem;
+  color: var(--color-charcoal);
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(6, 78, 59, 0.22);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  outline: none;
+  background-color: var(--color-white);
+  border-color: var(--color-emerald-deep);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.25);
+}
+
+.form-field input[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"],
+.form-field select[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.field-error {
+  min-height: 1.15rem;
+  margin-top: 0.3rem;
+  font-size: 0.8125rem;
+  color: var(--color-error);
+}
+
+.form-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#contact-form > #form-status {
+  display: none;
+}
+
+.form-status {
+  margin-top: 1.15rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.form-status.is-info {
+  background-color: var(--color-success-bg);
+  border: 1px solid rgba(11, 107, 75, 0.35);
+  color: var(--color-forest-dark);
+}
+
+.form-status.is-error {
+  background-color: var(--color-error-bg);
+  border: 1px solid rgba(158, 42, 43, 0.35);
+  color: var(--color-error);
+}
+
+
+/* ==========================================================================
+   ADMIN PANEL (MOAZZIN & MASJID ADMINISTRATION)
+   ========================================================================== */
+.admin-section {
+  background-color: var(--color-cream);
+}
+
+.admin-gate-card {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.admin-gate-card[hidden],
+.admin-workspace[hidden],
+.admin-tab-panel[hidden],
+.admin-new-prayer-form[hidden],
+.admin-feedback[hidden],
+.admin-inline-error[hidden] {
+  display: none;
+}
+
+.admin-gate-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 600;
+  color: var(--color-forest-dark);
+}
+
+.admin-gate-desc {
+  margin: 0 0 1.5rem;
+  font-size: 0.96rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.admin-inline-error {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-error-bg);
+  border: 1px solid rgba(158, 42, 43, 0.25);
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
+.admin-uid-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+}
+
+.admin-uid-box code {
+  font-size: 0.88rem;
+  word-break: break-all;
+}
+
+.admin-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-identity-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-emerald-rich);
+}
+
+.admin-identity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  color: var(--color-forest-dark);
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.admin-tab-btn {
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-forest-dark);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.admin-tab-btn:hover {
+  border-color: var(--color-gold);
+}
+
+.admin-tab-btn.is-active {
+  background-color: var(--color-emerald-deep);
+  border-color: var(--color-emerald-deep);
+  color: var(--color-ivory);
+}
+
+.admin-feedback {
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.admin-feedback.is-success {
+  background-color: var(--color-success-bg);
+  border: 1px solid rgba(11, 107, 75, 0.35);
+  color: var(--color-emerald-deep);
+}
+
+.admin-feedback.is-error {
+  background-color: var(--color-error-bg);
+  border: 1px solid rgba(158, 42, 43, 0.35);
+  color: var(--color-error);
+}
+
+.admin-section-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.admin-panel-heading {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--color-forest-dark);
+}
+
+.admin-panel-sub {
+  margin: 0;
+  font-size: 0.925rem;
+  color: var(--color-text-secondary);
+}
+
+.admin-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.admin-card {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-new-prayer-form {
+  margin-bottom: 1.25rem;
+  border-color: var(--color-gold);
+}
+
+.admin-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.admin-card-head h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-forest-dark);
+}
+
+.admin-card-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-emerald-deep);
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+}
+
+.admin-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.admin-preset-btn,
+.admin-mini-btn {
+  min-height: 38px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-emerald-deep);
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.admin-preset-btn:hover,
+.admin-mini-btn:hover {
+  background-color: var(--color-emerald-deep);
+  border-color: var(--color-emerald-deep);
+  color: var(--color-ivory);
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem 1.1rem;
+}
+
+@media (min-width: 680px) {
+  .admin-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-field-span {
+    grid-column: span 2;
+  }
+}
+
+.admin-form-grid .form-field {
+  margin-bottom: 0;
+}
+
+.admin-jamaat-box {
+  margin-top: 1.1rem;
+  padding: 1rem;
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+}
+
+.admin-jamaat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.8rem;
+}
+
+.admin-jamaat-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-forest-dark);
+}
+
+.admin-jamaat-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.admin-jamaat-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.55fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+@media (max-width: 680px) {
+  .admin-jamaat-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.admin-jamaat-row input[type="text"] {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-charcoal);
+  background-color: var(--color-white);
+  border: 1px solid rgba(6, 78, 59, 0.22);
+  border-radius: var(--radius-sm);
+}
+
+.admin-time-picker-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.45rem;
+  align-items: center;
+  width: 100%;
+}
+
+.admin-time-picker-group input[type="time"] {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  background-color: var(--color-white);
+  border: 1px solid rgba(6, 78, 59, 0.22);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.admin-time-12h-preview {
+  min-height: 42px;
+  padding: 0 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-emerald-deep);
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.admin-time-clear-btn {
+  min-height: 42px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  background-color: var(--color-white);
+  border: 1px solid rgba(6, 78, 59, 0.2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-time-clear-btn:hover {
+  color: var(--color-error);
+  border-color: rgba(158, 42, 43, 0.35);
+  background-color: var(--color-error-bg);
+}
+
+.admin-remove-jamaat-btn {
+  min-height: 42px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-error);
+  background-color: var(--color-white);
+  border: 1px solid rgba(158, 42, 43, 0.3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.admin-remove-jamaat-btn:hover {
+  background-color: var(--color-error-bg);
+}
+
+.admin-card-actions {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.admin-btn-danger {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-error);
+  background-color: var(--color-white);
+  border: 1px solid rgba(158, 42, 43, 0.35);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.admin-btn-danger:hover,
+.admin-btn-danger.is-confirming {
+  background-color: var(--color-error);
+  color: var(--color-white);
+  border-color: var(--color-error);
+}
+
+.admin-user-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.admin-user-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.admin-user-meta strong {
+  color: var(--color-forest-dark);
+  font-size: 1rem;
+}
+
+.admin-user-meta span {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  word-break: break-all;
+}
+
+
+
+.admin-leader-preview {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+}
+
+.admin-leader-avatar {
+  width: 68px;
+  height: 68px;
+  padding: 2px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--color-white);
+}
+
+.admin-leader-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+}
+
+.admin-leader-preview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.admin-leader-preview-meta strong {
+  color: var(--color-forest-dark);
+  font-size: 1rem;
+}
+
+.admin-leader-preview-meta span {
+  color: var(--color-text-secondary);
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  background-color: var(--color-forest-dark);
+  color: var(--color-ivory);
+  padding-top: clamp(3.5rem, 6vw, 4.75rem);
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid var(--color-gold);
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .site-footer {
+    padding-bottom: 2.25rem;
+  }
+}
+
+.footer-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpolygon points='45,8 55,35 82,45 55,55 45,82 35,55 8,45 35,35' fill='none' stroke='%23D9C49A' stroke-width='0.9'/%3E%3C/svg%3E");
+  background-size: 90px 90px;
+  pointer-events: none;
+}
+
+.footer-container {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+}
+
+.footer-top > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .footer-top {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 0.85rem;
+}
+
+.footer-description {
+  margin: 0;
+  max-width: 22rem;
+  font-size: 0.925rem;
+  color: rgba(248, 245, 236, 0.78);
+  line-height: 1.75;
+}
+
+.footer-heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-champagne);
+}
+
+.footer-links-list,
+.footer-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.footer-links-list a {
+  color: rgba(248, 245, 236, 0.82);
+  transition: color var(--transition-fast);
+}
+
+.footer-links-list a:hover {
+  color: var(--color-gold);
+}
+
+.footer-contact-list li {
+  color: rgba(248, 245, 236, 0.8);
+}
+
+.footer-contact-list span {
+  color: var(--color-champagne);
+  font-weight: 700;
+}
+
+.footer-social-note {
+  margin: 0 0 0.85rem;
+  font-size: 0.875rem;
+  color: rgba(248, 245, 236, 0.75);
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.social-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--color-border-light);
+  color: var(--color-champagne);
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.social-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+  background-color: rgba(198, 161, 91, 0.16);
+  border-color: var(--color-gold);
+}
+
+.social-feedback {
+  margin: 0.65rem 0 0;
+  min-height: 1.2rem;
+  font-size: 0.8rem;
+  color: var(--color-champagne);
+}
+
+.footer-divider {
+  height: 1px;
+  margin-block: 2.25rem 1.5rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(217, 196, 154, 0.32),
+    transparent
+  );
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  color: rgba(248, 245, 236, 0.72);
+}
+
+.copyright,
+.footer-blessing {
+  margin: 0;
+}
+
+
+/* ==========================================================================
+   BACK TO TOP BUTTON
+   ========================================================================== */
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 0.85rem);
+  z-index: 900;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--color-emerald-deep);
+  color: var(--color-champagne);
+  border: 1px solid var(--color-gold);
+  box-shadow: var(--shadow-lift);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition:
+    opacity var(--transition-fast),
+    visibility var(--transition-fast),
+    transform var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+@media (min-width: 1024px) {
+  .back-to-top {
+    right: 1.35rem;
+    bottom: 1.35rem;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: var(--color-emerald-rich);
+  transform: translateY(-3px);
+}
+
+
+/* ==========================================================================
+   REDUCED MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-animate,
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Moazzin workspace</a>
+
+    <header id="site-header" class="site-header">
+      <div class="container nav-container">
+        <a href="./user.html" class="brand-link" aria-label="Masjid-E-Ahle Bait User Portal">
+          <svg
+            class="brand-emblem"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 4C11.163 4 4 11.163 4 20V35H36V20C36 11.163 28.837 4 20 4Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M20 9.5C14.753 9.5 10.5 13.753 10.5 19V35H29.5V19C29.5 13.753 25.247 9.5 20 9.5Z"
+              stroke="#C6A15B"
+              stroke-width="1.25"
+            />
+            <path
+              d="M20.8 15C18.1 15 16 17.1 16 19.8C16 22.5 18.1 24.6 20.8 24.6C22.2 24.6 23.5 24 24.4 23C23.7 23.3 23 23.5 22.2 23.5C19.8 23.5 17.9 21.6 17.9 19.2C17.9 17.2 19.2 15.6 21.1 15.1C21 15 20.9 15 20.8 15Z"
+              fill="#C6A15B"
+            />
+          </svg>
+          <span class="brand-name">Masjid-E-Ahle Bait</span>
+        </a>
+
+        <div class="header-actions">
+          <a href="./user.html" class="btn btn-gold">
+            <span>View User Portal</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="app-main">
+      <div class="page-hero-strip">
+        <div class="page-hero-media" aria-hidden="true">
+          <img
+            src="/src/assets/images/masjid-exterior-sky.png"
+            alt=""
+            class="page-hero-img"
+            referrerpolicy="no-referrer"
+          />
+          <div class="page-hero-scrim"></div>
+        </div>
+        <div class="container page-hero-content">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="./user.html">User Portal</a>
+            <span aria-hidden="true">/</span>
+            <span>Moazzin</span>
+          </nav>
+          <h1 class="page-banner-title">Moazzin Portal</h1>
+          <p class="page-banner-subtitle">
+            Manage prayer timings, multiple Jamaats (Jummah &amp; Eid), leadership profiles, and contact links.
+          </p>
+        </div>
+      </div>
+
+      <section class="section admin-section" aria-label="Moazzin Admin Workspace">
+        <div class="container">
+          <!-- Signed Out State -->
+          <div id="admin-auth-card" class="admin-gate-card">
+            <span class="section-label">MOAZZIN &amp; COMMITTEE ACCESS</span>
+            <h2 class="admin-gate-title">Sign In to Manage Masjid Details</h2>
+            <p class="admin-gate-desc">
+              Authorized Masjid administrators and Moazzin Sahab can sign in with Google to
+              update daily prayer schedules, add Jummah or Eid Jamaats, edit Imam &amp; Moazzin
+              profiles, and update website contact links in real time.
+            </p>
+            <button id="admin-google-signin-btn" type="button" class="btn btn-emerald">
+              <span>Sign In with Google</span>
+            </button>
+            <p id="admin-auth-error" class="admin-inline-error" role="alert" hidden></p>
+          </div>
+
+          <!-- Signed In But Not Authorized Yet -->
+          <div id="admin-pending-card" class="admin-gate-card" hidden>
+            <span class="section-label">AUTHORIZATION REQUIRED</span>
+            <h2 class="admin-gate-title">Account Not Yet Authorized</h2>
+            <p class="admin-gate-desc">
+              Signed in as <strong id="admin-pending-email"></strong>. Share your Firebase User UID
+              below with the primary Masjid admin so they can authorize you inside the Admin Access tab:
+            </p>
+            <div class="admin-uid-box">
+              <code id="admin-pending-uid" class="tabular-nums"></code>
+              <button id="admin-copy-uid-btn" type="button" class="btn-copy-upi">
+                <span>Copy UID</span>
+              </button>
+            </div>
+            <button id="admin-pending-signout-btn" type="button" class="btn btn-outline-emerald">
+              <span>Sign Out</span>
+            </button>
+          </div>
+
+          <!-- Authorized Admin Workspace -->
+          <div id="admin-workspace" class="admin-workspace" hidden>
+            <div class="admin-toolbar">
+              <div class="admin-identity">
+                <span class="admin-identity-label">Signed In</span>
+                <div class="admin-identity-meta">
+                  <strong id="admin-user-email"></strong>
+                  <span aria-hidden="true">&middot;</span>
+                  <span id="admin-user-role">Authorized Admin</span>
+                </div>
+              </div>
+              <div class="admin-toolbar-actions">
+                <button id="admin-signout-btn" type="button" class="btn btn-outline-emerald">
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-tabs" role="tablist" aria-label="Admin Panel Sections">
+              <button
+                type="button"
+                role="tab"
+                class="admin-tab-btn is-active"
+                data-admin-tab="prayers"
+                aria-selected="true"
+              >
+                Prayers &amp; Jamaats
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="admin-tab-btn"
+                data-admin-tab="leadership"
+                aria-selected="false"
+              >
+                Imam &amp; Moazzin
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="admin-tab-btn"
+                data-admin-tab="contact"
+                aria-selected="false"
+              >
+                Contact &amp; Links
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="admin-tab-btn"
+                data-admin-tab="admins"
+                aria-selected="false"
+              >
+                Admin Access
+              </button>
+            </div>
+
+            <div
+              id="admin-global-feedback"
+              class="admin-feedback"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <!-- TAB 1: PRAYERS & MULTIPLE JAMAATS -->
+            <div id="admin-panel-prayers" class="admin-tab-panel is-active" role="tabpanel">
+              <div class="admin-section-bar">
+                <div>
+                  <h2 class="admin-panel-heading">Prayer Schedule &amp; Multiple Jamaats</h2>
+                  <p class="admin-panel-sub">
+                    Edit timings for daily prayers, add Jummah or Eid prayers, or click
+                    <strong>+ Add Jamaat</strong> on any prayer to display multiple Jamaats in one card.
+                  </p>
+                </div>
+                <button id="admin-add-prayer-toggle" type="button" class="btn btn-emerald">
+                  <span>+ Add Prayer</span>
+                </button>
+              </div>
+
+              <form id="admin-new-prayer-form" class="admin-card admin-new-prayer-form" hidden>
+                <div class="admin-card-head">
+                  <h3>Add New Prayer (Jummah, Eid, or Custom)</h3>
+                  <div class="admin-preset-row">
+                    <button type="button" class="admin-preset-btn" data-prayer-preset="jummah">
+                      Preset: Jummah
+                    </button>
+                    <button type="button" class="admin-preset-btn" data-prayer-preset="eid-ul-fitr">
+                      Preset: Eid-ul-Fitr
+                    </button>
+                    <button type="button" class="admin-preset-btn" data-prayer-preset="eid-ul-adha">
+                      Preset: Eid-ul-Adha
+                    </button>
+                  </div>
+                </div>
+
+                <div class="admin-form-grid">
+                  <div class="form-field">
+                    <label for="new-prayer-name">Prayer Name *</label>
+                    <input id="new-prayer-name" type="text" maxlength="60" placeholder="e.g. Jummah or Eid-ul-Fitr" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="new-prayer-arabic">Arabic Title (Optional)</label>
+                    <input id="new-prayer-arabic" type="text" maxlength="60" placeholder="e.g. الجُمُعَة" />
+                  </div>
+                  <div class="form-field">
+                    <label for="new-prayer-category">Category</label>
+                    <select id="new-prayer-category">
+                      <option value="jummah">Jummah</option>
+                      <option value="eid">Eid</option>
+                      <option value="daily">Daily Salah</option>
+                      <option value="special">Special Prayer</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="new-prayer-adhan">Adhan / Khutbah Time</label>
+                    <div class="admin-time-picker-group">
+                      <input id="new-prayer-adhan" type="time" />
+                      <span id="new-prayer-adhan-preview" class="admin-time-12h-preview">--:--</span>
+                      <button id="new-prayer-adhan-clear" type="button" class="admin-time-clear-btn">Clear</button>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="new-prayer-order">Display Order</label>
+                    <input id="new-prayer-order" type="number" min="0" max="1000" value="6" class="tabular-nums" />
+                  </div>
+                </div>
+
+                <div class="admin-jamaat-box">
+                  <div class="admin-jamaat-head">
+                    <span class="admin-jamaat-title">Jamaat Timings (up to 6 inside this container)</span>
+                    <button id="new-prayer-add-jamaat-btn" type="button" class="admin-mini-btn">
+                      + Add Jamaat
+                    </button>
+                  </div>
+                  <div id="new-prayer-jamaats-rows" class="admin-jamaat-rows"></div>
+                </div>
+
+                <div class="admin-card-actions">
+                  <button type="submit" class="btn btn-emerald">
+                    <span>Save New Prayer</span>
+                  </button>
+                  <button id="new-prayer-cancel-btn" type="button" class="btn btn-outline-emerald">
+                    <span>Cancel</span>
+                  </button>
+                </div>
+              </form>
+
+              <div id="admin-prayers-list" class="admin-cards-stack"></div>
+            </div>
+
+            <!-- TAB 2: LEADERSHIP (MOULANA & MOAZZIN) -->
+            <div id="admin-panel-leadership" class="admin-tab-panel" role="tabpanel" hidden>
+              <div class="admin-section-bar">
+                <div>
+                  <h2 class="admin-panel-heading">Imam &amp; Moazzin Profiles</h2>
+                  <p class="admin-panel-sub">
+                    Update the circular portrait cards shown on the User Portal Home &amp; About pages.
+                  </p>
+                </div>
+              </div>
+              <div id="admin-leadership-list" class="admin-cards-stack"></div>
+            </div>
+
+            <!-- TAB 3: CONTACT, GOOGLE MAPS & SOCIAL MEDIA LINKS -->
+            <div id="admin-panel-contact" class="admin-tab-panel" role="tabpanel" hidden>
+              <div class="admin-section-bar">
+                <div>
+                  <h2 class="admin-panel-heading">Contact Details, Google Maps &amp; Social Media</h2>
+                  <p class="admin-panel-sub">
+                    Changes here automatically update the Contact page, Footer links, and WhatsApp inquiry destination.
+                  </p>
+                </div>
+              </div>
+
+              <form id="admin-contact-form" class="admin-card">
+                <div class="admin-form-grid">
+                  <div class="form-field admin-field-span">
+                    <label for="admin-contact-address">Masjid Street Address *</label>
+                    <input id="admin-contact-address" type="text" maxlength="240" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="admin-contact-whatsapp">WhatsApp / Mobile Number *</label>
+                    <input id="admin-contact-whatsapp" type="text" maxlength="32" placeholder="+91 89996 10354" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="admin-contact-email">Public Email Address *</label>
+                    <input id="admin-contact-email" type="text" maxlength="120" placeholder="contact@masjideahlebait.org" required />
+                  </div>
+                  <div class="form-field admin-field-span">
+                    <label for="admin-contact-maps">Google Maps Link URL</label>
+                    <input id="admin-contact-maps" type="url" maxlength="500" placeholder="https://maps.google.com/?q=..." />
+                  </div>
+                  <div class="form-field">
+                    <label for="admin-social-facebook">Facebook Page URL</label>
+                    <input id="admin-social-facebook" type="url" maxlength="300" placeholder="https://facebook.com/..." />
+                  </div>
+                  <div class="form-field">
+                    <label for="admin-social-instagram">Instagram Profile URL</label>
+                    <input id="admin-social-instagram" type="url" maxlength="300" placeholder="https://instagram.com/..." />
+                  </div>
+                  <div class="form-field">
+                    <label for="admin-social-youtube">YouTube Channel URL</label>
+                    <input id="admin-social-youtube" type="url" maxlength="300" placeholder="https://youtube.com/@..." />
+                  </div>
+                </div>
+
+                <div class="admin-card-actions">
+                  <button type="submit" class="btn btn-emerald">
+                    <span>Save Contact &amp; Links</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- TAB 4: AUTHORIZED ADMINS (MOAZZIN ACCESS) -->
+            <div id="admin-panel-admins" class="admin-tab-panel" role="tabpanel" hidden>
+              <div class="admin-section-bar">
+                <div>
+                  <h2 class="admin-panel-heading">Authorize Moazzin Sahab &amp; Committee Admins</h2>
+                  <p class="admin-panel-sub">
+                    Grant admin access to Moazzin Sahab or committee members using their Firebase User UID.
+                  </p>
+                </div>
+              </div>
+
+              <form id="admin-add-user-form" class="admin-card">
+                <div class="admin-form-grid">
+                  <div class="form-field">
+                    <label for="admin-new-uid">Firebase User UID *</label>
+                    <input id="admin-new-uid" type="text" maxlength="128" placeholder="Paste Firebase UID here" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="admin-new-label">Role Label *</label>
+                    <input id="admin-new-label" type="text" maxlength="80" placeholder="e.g. Moazzin Sahab" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="admin-new-email">Email (Reference)</label>
+                    <input id="admin-new-email" type="email" maxlength="120" placeholder="moazzin@gmail.com" />
+                  </div>
+                </div>
+                <div class="admin-card-actions">
+                  <button type="submit" class="btn btn-emerald">
+                    <span>Grant Admin Access</span>
+                  </button>
+                </div>
+              </form>
+
+              <div id="admin-users-list" class="admin-cards-stack"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-pattern" aria-hidden="true"></div>
+      <div class="container footer-container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a href="./user.html" class="footer-brand-link">
+              <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M20 4C11.163 4 4 11.163 4 20V35H36V20C36 11.163 28.837 4 20 4Z" stroke="#D9C49A" stroke-width="1.5" />
+                <path d="M20 9.5C14.753 9.5 10.5 13.753 10.5 19V35H29.5V19C29.5 13.753 25.247 9.5 20 9.5Z" stroke="#C6A15B" stroke-width="1.25" />
+                <path d="M20.8 15C18.1 15 16 17.1 16 19.8C16 22.5 18.1 24.6 20.8 24.6C22.2 24.6 23.5 24 24.4 23C23.7 23.3 23 23.5 22.2 23.5C19.8 23.5 17.9 21.6 17.9 19.2C17.9 17.2 19.2 15.6 21.1 15.1C21 15 20.9 15 20.8 15Z" fill="#C6A15B" />
+              </svg>
+              <span>Masjid-E-Ahle Bait</span>
+            </a>
+            <p class="footer-description">
+              Moazzin &amp; Masjid Administration Portal powered by Firebase Free Tier.
+            </p>
+          </div>
+          <div class="footer-links-col">
+            <h3 class="footer-heading">Portals</h3>
+            <ul class="footer-links-list">
+              <li><a href="./index.html">Home (index.html)</a></li>
+              <li><a href="./user.html">User Portal (user.html)</a></li>
+              <li><a href="./user.html#prayer-times">Prayer Schedule</a></li>
+              <li><a href="./user.html#contact">Contact Page</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-divider" aria-hidden="true"></div>
+        <div class="footer-bottom">
+          <p class="copyright">&copy; <span id="current-year"></span> Masjid-E-Ahle Bait. All rights reserved.</p>
+          <p class="footer-blessing">Peace &amp; blessings upon our community.</p>
+        </div>
+      </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Scroll back to top" title="Back to Top">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 18V6M12 6L6.5 11.5M12 6L17.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <!-- Combined Inline Firebase Config, SDK & Admin Script (Single-File Admin Panel) -->
+    <script type="module" crossorigin="anonymous">
+"use strict";
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {
+  initializeFirestore,
+  doc,
+  getDoc,
+  getDocFromServer,
+  getDocs,
+  setDoc,
+  deleteDoc,
+  collection,
+  query,
+  orderBy,
+  limit,
+  onSnapshot,
+  serverTimestamp,
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const FIREBASE_CONFIG = {
+  "projectId": "gen-lang-client-0181456359",
+  "appId": "1:217572853815:web:0d10a8ec7d8d27c808d7b2",
+  "apiKey": "AIzaSyCOpZ525p9ERT6eFksmjZOnDKZDI2uMDiw",
+  "authDomain": "gen-lang-client-0181456359.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-masjideahlebait-99a00e77-1620-4546-881f-688f1db9a2f8",
+  "storageBucket": "gen-lang-client-0181456359.firebasestorage.app",
+  "messagingSenderId": "217572853815",
+  "measurementId": ""
+};
+
+const app = initializeApp(FIREBASE_CONFIG);
+const db = initializeFirestore(
+  app,
+  { experimentalAutoDetectLongPolling: true },
+  FIREBASE_CONFIG.firestoreDatabaseId
+);
+const auth = getAuth(app);
+
+const PRIMARY_ADMIN_EMAIL = "mushahidsaifee5@gmail.com";
+
+const OperationType = Object.freeze({
+  CREATE: "create",
+  UPDATE: "update",
+  DELETE: "delete",
+  LIST: "list",
+  GET: "get",
+  WRITE: "write",
+});
+
+function handleFirestoreError(error, operationType, path) {
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth.currentUser?.uid || null,
+      email: auth.currentUser?.email || null,
+      emailVerified: auth.currentUser?.emailVerified ?? null,
+      isAnonymous: auth.currentUser?.isAnonymous ?? null,
+      tenantId: auth.currentUser?.tenantId || null,
+      providerInfo:
+        auth.currentUser?.providerData?.map((provider) => ({
+          providerId: provider.providerId,
+          email: provider.email,
+        })) || [],
+    },
+    operationType,
+    path,
+  };
+  console.error("Firestore Error: ", JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
+
+async function testConnection() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    window.addEventListener("online", () => {
+      testConnection();
+    }, { once: true });
+    return;
+  }
+  try {
+    await getDocFromServer(doc(db, "test", "connection"));
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error);
+    if (msg.includes("the client is offline") || msg.includes("Could not reach Cloud Firestore")) {
+      console.warn("Firestore connection waiting for network:", msg);
+    }
+  }
+}
+testConnection();
+
+const DEFAULT_PRAYERS = [
+  { id: "fajr", name: "Fajr", arabicLabel: "الفَجْر", category: "daily", adhan: "--:--", jamaats: [{ label: "Jamaat", time: "--:--" }], sortOrder: 1 },
+  { id: "dhuhr", name: "Dhuhr", arabicLabel: "الظُّهْر", category: "daily", adhan: "--:--", jamaats: [{ label: "Jamaat", time: "--:--" }], sortOrder: 2 },
+  { id: "asr", name: "Asr", arabicLabel: "العَصْر", category: "daily", adhan: "--:--", jamaats: [{ label: "Jamaat", time: "--:--" }], sortOrder: 3 },
+  { id: "maghrib", name: "Maghrib", arabicLabel: "المَغْرِب", category: "daily", adhan: "--:--", jamaats: [{ label: "Jamaat", time: "--:--" }], sortOrder: 4 },
+  { id: "isha", name: "Isha", arabicLabel: "العِشَاء", category: "daily", adhan: "--:--", jamaats: [{ label: "Jamaat", time: "--:--" }], sortOrder: 5 },
+];
+
+const DEFAULT_LEADERSHIP = [
+  {
+    id: "moulana",
+    roleTitle: "Moulana Sahab · Imam & Khateeb",
+    name: "Maulana Tariq Qadri",
+    age: "44 Years",
+    duty: "Daily Salah & Jummah",
+    bio: "Leads the five daily congregational prayers and Friday sermons while guiding community families and youth in Qur'anic studies and Islamic values.",
+    photoUrl: "/src/assets/images/masjid_imam_portrait_1796403513034.jpg",
+    sortOrder: 1,
+  },
+  {
+    id: "moazzin",
+    roleTitle: "Moazzin Sahab · Caller to Prayer",
+    name: "Hafiz Bilal Ahmed",
+    age: "32 Years",
+    duty: "Five Daily Adhans",
+    bio: "Calls the five daily Adhans with devotion and assists in maintaining the prayer hall, Qur'an recitation circles, and hospitality for worshippers.",
+    photoUrl: "/src/assets/images/masjid_muezzin_portrait_1796403514255.jpg",
+    sortOrder: 2,
+  },
+];
+
+const DEFAULT_SITE_SETTINGS = {
+  address: "[Editable Masjid Street Address Placeholder]",
+  whatsappNumber: "+91 89996 10354",
+  email: "[Editable Email Address Placeholder]",
+  googleMapsUrl: "",
+  facebookUrl: "",
+  instagramUrl: "",
+  youtubeUrl: "",
+};
+
+function clampStr(val, maxLen, fallback = "") {
+  const cleaned = String(val ?? "").trim();
+  if (!cleaned) return fallback;
+  return cleaned.slice(0, maxLen);
+}
+
+function slugifyDocId(input, fallbackPrefix = "item") {
+  const slug = String(input || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64);
+  if (slug && /^[a-zA-Z0-9_-]+$/.test(slug)) {
+    return slug;
+  }
+  return `${fallbackPrefix}-${Date.now()}`;
+}
+
+function sanitizeHttpUrl(rawUrl) {
+  const val = String(rawUrl || "").trim();
+  if (!val) return "";
+  try {
+    const parsed = new URL(val, window.location.origin);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.href;
+    }
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+function sanitizeImageSrc(rawUrl, fallbackUrl) {
+  const val = String(rawUrl || "").trim();
+  if (!val) return fallbackUrl;
+  const useProductionImages = String(fallbackUrl || "").startsWith("./images/");
+  if (val.startsWith("/src/assets/images/") || val.startsWith("./src/assets/images/")) {
+    return useProductionImages
+      ? "./images/" + val.replace(/^\.?\/src\/assets\/images\//, "")
+      : val;
+  }
+  if (val.startsWith("./images/") || val.startsWith("/images/")) {
+    return useProductionImages
+      ? "./images/" + val.replace(/^\.?\/images\//, "")
+      : "/src/assets/images/" + val.replace(/^\.?\/images\//, "");
+  }
+  if (val.startsWith("/src/") || val.startsWith("./src/")) return val;
+  return sanitizeHttpUrl(val) || fallbackUrl;
+}
+
+function sanitizePrayerPayload(raw, uid) {
+  const validCategories = ["daily", "jummah", "eid", "special"];
+  const category = validCategories.includes(raw.category) ? raw.category : "special";
+  const rawJamaats = Array.isArray(raw.jamaats) ? raw.jamaats : [];
+  const jamaats = rawJamaats
+    .slice(0, 6)
+    .map((entry, idx) => ({
+      label: clampStr(entry?.label, 40, idx === 0 ? "Jamaat" : `Jamaat ${idx + 1}`),
+      time: clampStr(entry?.time, 30, "--:--"),
+    }))
+    .filter((entry) => entry.label && entry.time);
+
+  if (jamaats.length === 0) jamaats.push({ label: "Jamaat", time: "--:--" });
+
+  const sortOrderNum = Number.isFinite(Number(raw.sortOrder))
+    ? Math.max(0, Math.min(1000, Math.round(Number(raw.sortOrder))))
+    : 10;
+
+  const name = clampStr(raw.name, 60);
+  if (name.length < 2) throw new Error("Prayer name must be at least 2 characters.");
+
+  return {
+    name,
+    arabicLabel: clampStr(raw.arabicLabel, 60, ""),
+    category,
+    adhan: clampStr(raw.adhan, 30, "--:--"),
+    jamaats,
+    sortOrder: sortOrderNum,
+    updatedAt: serverTimestamp(),
+    updatedBy: uid,
+  };
+}
+
+function sanitizeLeadershipPayload(raw, uid, memberId = "") {
+  const defaultPhoto = String(memberId || "").includes("moazzin")
+    ? "/src/assets/images/masjid_muezzin_portrait_1796403514255.jpg"
+    : "/src/assets/images/masjid_imam_portrait_1796403513034.jpg";
+  const roleTitle = clampStr(raw.roleTitle, 80);
+  const name = clampStr(raw.name, 80);
+  const age = clampStr(raw.age, 30);
+  const duty = clampStr(raw.duty, 80);
+  const bio = clampStr(raw.bio, 400);
+  const safePhoto = sanitizeImageSrc(raw.photoUrl, defaultPhoto);
+  const photoUrl = clampStr(safePhoto, 500, defaultPhoto);
+
+  if (
+    roleTitle.length < 2 ||
+    name.length < 2 ||
+    age.length < 1 ||
+    duty.length < 2 ||
+    bio.length < 5
+  ) {
+    throw new Error("Please complete role title, full name, age, service, and short bio.");
+  }
+
+  const sortOrderNum = Number.isFinite(Number(raw.sortOrder))
+    ? Math.max(0, Math.min(100, Math.round(Number(raw.sortOrder))))
+    : 1;
+
+  return {
+    roleTitle,
+    name,
+    age,
+    duty,
+    bio,
+    photoUrl,
+    sortOrder: sortOrderNum,
+    updatedAt: serverTimestamp(),
+    updatedBy: uid,
+  };
+}
+
+function sanitizeOptionalLink(rawVal, label, maxLen) {
+  const trimmed = String(rawVal || "").trim();
+  if (!trimmed) return "";
+  const safe = sanitizeHttpUrl(trimmed);
+  if (!safe) {
+    throw new Error(`Please enter a valid https:// URL for ${label}.`);
+  }
+  return safe.slice(0, maxLen);
+}
+
+function sanitizeSiteSettingsPayload(raw, uid) {
+  const address = clampStr(raw.address, 240, DEFAULT_SITE_SETTINGS.address);
+  const whatsappNumber = clampStr(raw.whatsappNumber, 32, DEFAULT_SITE_SETTINGS.whatsappNumber);
+  const email = clampStr(raw.email, 120, DEFAULT_SITE_SETTINGS.email);
+  if (address.length < 2 || whatsappNumber.length < 5 || email.length < 2) {
+    throw new Error("Address, WhatsApp/Mobile number, and Email cannot be empty.");
+  }
+  return {
+    address,
+    whatsappNumber,
+    email,
+    googleMapsUrl: sanitizeOptionalLink(raw.googleMapsUrl, "Google Maps Link", 500),
+    facebookUrl: sanitizeOptionalLink(raw.facebookUrl, "Facebook URL", 300),
+    instagramUrl: sanitizeOptionalLink(raw.instagramUrl, "Instagram URL", 300),
+    youtubeUrl: sanitizeOptionalLink(raw.youtubeUrl, "YouTube URL", 300),
+    updatedAt: serverTimestamp(),
+    updatedBy: uid,
+  };
+}
+
+async function signInWithGoogleAdmin() {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  return signInWithPopup(auth, provider);
+}
+
+async function signOutAdmin() {
+  return signOut(auth);
+}
+
+function watchAuthState(callback) {
+  return onAuthStateChanged(auth, callback);
+}
+
+async function checkIsAuthorizedAdmin(user) {
+  if (!user || !user.emailVerified) return false;
+  if (user.email === PRIMARY_ADMIN_EMAIL) return true;
+  const path = `admins/${user.uid}`;
+  try {
+    const snap = await getDoc(doc(db, "admins", user.uid));
+    return snap.exists();
+  } catch (error) {
+    handleFirestoreError(error, OperationType.GET, path);
+    return false;
+  }
+}
+
+function subscribePublicMasjidData({ onPrayers, onLeadership, onSiteSettings }) {
+  const unsubPrayers = onSnapshot(
+    query(collection(db, "prayers"), orderBy("sortOrder", "asc"), limit(50)),
+    (snapshot) => {
+      onPrayers(snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() })));
+    },
+    (error) => {
+      console.warn("Prayers listener error:", error?.message || error);
+      onPrayers([]);
+    }
+  );
+
+  const unsubLeadership = onSnapshot(
+    query(collection(db, "leadership"), orderBy("sortOrder", "asc"), limit(20)),
+    (snapshot) => {
+      onLeadership(snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() })));
+    },
+    (error) => {
+      console.warn("Leadership listener error:", error?.message || error);
+      onLeadership([]);
+    }
+  );
+
+  const unsubSettings = onSnapshot(
+    doc(db, "siteSettings", "main"),
+    (docSnap) => {
+      onSiteSettings(docSnap.exists() ? docSnap.data() : null);
+    },
+    (error) => {
+      console.warn("Site settings listener error:", error?.message || error);
+      onSiteSettings(null);
+    }
+  );
+
+  return () => {
+    unsubPrayers();
+    unsubLeadership();
+    unsubSettings();
+  };
+}
+
+async function ensureInitialFirestoreSeed(user) {
+  if (!user) return;
+  try {
+    const prayersSnap = await getDocs(query(collection(db, "prayers"), limit(1)));
+    if (prayersSnap.empty) {
+      await Promise.all(
+        DEFAULT_PRAYERS.map((prayer) =>
+          setDoc(doc(db, "prayers", prayer.id), sanitizePrayerPayload(prayer, user.uid))
+        )
+      );
+    }
+    const leadershipSnap = await getDocs(query(collection(db, "leadership"), limit(1)));
+    if (leadershipSnap.empty) {
+      await Promise.all(
+        DEFAULT_LEADERSHIP.map((member) =>
+          setDoc(doc(db, "leadership", member.id), sanitizeLeadershipPayload(member, user.uid, member.id))
+        )
+      );
+    }
+    const settingsSnap = await getDoc(doc(db, "siteSettings", "main"));
+    if (!settingsSnap.exists()) {
+      await setDoc(doc(db, "siteSettings", "main"), sanitizeSiteSettingsPayload(DEFAULT_SITE_SETTINGS, user.uid));
+    }
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, "seed");
+  }
+}
+
+async function savePrayerItem(prayerId, rawPrayer) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Please sign in as an admin first.");
+  const safeId = slugifyDocId(prayerId || rawPrayer.name, "prayer");
+  const payload = sanitizePrayerPayload(rawPrayer, user.uid);
+  const path = `prayers/${safeId}`;
+  try {
+    await setDoc(doc(db, "prayers", safeId), payload);
+    return safeId;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+    return safeId;
+  }
+}
+
+async function deletePrayerItem(prayerId) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Please sign in as an admin first.");
+  const path = `prayers/${prayerId}`;
+  try {
+    await deleteDoc(doc(db, "prayers", prayerId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+async function saveLeadershipProfile(memberId, rawProfile) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Please sign in as an admin first.");
+  const safeId = slugifyDocId(memberId, "member");
+  const payload = sanitizeLeadershipPayload(rawProfile, user.uid, safeId);
+  const path = `leadership/${safeId}`;
+  try {
+    await setDoc(doc(db, "leadership", safeId), payload);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+async function saveSiteSettings(rawSettings) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Please sign in as an admin first.");
+  const payload = sanitizeSiteSettingsPayload(rawSettings, user.uid);
+  const path = "siteSettings/main";
+  try {
+    await setDoc(doc(db, "siteSettings", "main"), payload);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+function subscribeAdminUsers(callback, onError) {
+  const path = "admins";
+  return onSnapshot(
+    query(collection(db, "admins"), limit(50)),
+    (snapshot) => {
+      callback(snapshot.docs.map((docSnap) => ({ uid: docSnap.id, ...docSnap.data() })));
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.LIST, path);
+      } catch (wrappedErr) {
+        if (typeof onError === "function") {
+          onError(wrappedErr);
+        }
+      }
+    }
+  );
+}
+
+async function authorizeAdminUser({ uid, label, email }) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Please sign in as an admin first.");
+  const cleanUid = String(uid || "").trim();
+  if (!cleanUid || !/^[a-zA-Z0-9_-]{4,128}$/.test(cleanUid)) {
+    throw new Error("Please enter a valid Firebase User UID.");
+  }
+  const cleanLabel = clampStr(label, 80);
+  if (cleanLabel.length < 2) {
+    throw new Error("Please enter a role label (e.g. Moazzin Sahab).");
+  }
+  const path = `admins/${cleanUid}`;
+  try {
+    await setDoc(doc(db, "admins", cleanUid), {
+      label: cleanLabel,
+      email: clampStr(email, 120, ""),
+      addedAt: serverTimestamp(),
+      addedBy: user.uid,
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+async function removeAdminUser(uid) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Please sign in as an admin first.");
+  const path = `admins/${uid}`;
+  try {
+    await deleteDoc(doc(db, "admins", uid));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+function formatAdminError(error) {
+  const raw = error instanceof Error ? error.message : String(error);
+  if (raw.includes("resource-exhausted") || raw.includes("Quota exceeded")) {
+    return "Firebase Spark Free daily quota reached. Please try again later.";
+  }
+  if (raw.includes("Missing or insufficient permissions")) {
+    return "Permission denied. Please verify your account is authorized in Admin Access.";
+  }
+  if (raw.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed.error) return parsed.error;
+    } catch {
+      // Fallback below
+    }
+  }
+  return raw || "An unexpected error occurred. Please try again.";
+}
+
+function initAdminPanel() {
+  const authCard = document.getElementById("admin-auth-card");
+  const signInBtn = document.getElementById("admin-google-signin-btn");
+  const authErrorEl = document.getElementById("admin-auth-error");
+
+  const pendingCard = document.getElementById("admin-pending-card");
+  const pendingEmailEl = document.getElementById("admin-pending-email");
+  const pendingUidEl = document.getElementById("admin-pending-uid");
+  const copyUidBtn = document.getElementById("admin-copy-uid-btn");
+  const pendingSignOutBtn = document.getElementById("admin-pending-signout-btn");
+
+  const workspace = document.getElementById("admin-workspace");
+  const userEmailEl = document.getElementById("admin-user-email");
+  const userRoleEl = document.getElementById("admin-user-role");
+  const signOutBtn = document.getElementById("admin-signout-btn");
+  const feedbackEl = document.getElementById("admin-global-feedback");
+
+  const tabBtns = Array.from(document.querySelectorAll(".admin-tab-btn"));
+  const tabPanels = {
+    prayers: document.getElementById("admin-panel-prayers"),
+    leadership: document.getElementById("admin-panel-leadership"),
+    contact: document.getElementById("admin-panel-contact"),
+    admins: document.getElementById("admin-panel-admins"),
+  };
+
+  const addPrayerToggleBtn = document.getElementById("admin-add-prayer-toggle");
+  const newPrayerForm = document.getElementById("admin-new-prayer-form");
+  const newPrayerCancelBtn = document.getElementById("new-prayer-cancel-btn");
+  const newPrayerAddJamaatBtn = document.getElementById("new-prayer-add-jamaat-btn");
+  const newPrayerJamaatsRows = document.getElementById("new-prayer-jamaats-rows");
+  const prayersListEl = document.getElementById("admin-prayers-list");
+  const leadershipListEl = document.getElementById("admin-leadership-list");
+  const contactForm = document.getElementById("admin-contact-form");
+  const addUserForm = document.getElementById("admin-add-user-form");
+  const usersListEl = document.getElementById("admin-users-list");
+
+  if (!authCard || !workspace) return;
+
+  let currentAdminUser = null;
+  let unsubAdminUsers = null;
+  let cachedAdminUsers = [];
+  let feedbackTimer = null;
+
+  const showFeedback = (message, type = "success") => {
+    if (!feedbackEl) return;
+    if (feedbackTimer) window.clearTimeout(feedbackTimer);
+    feedbackEl.textContent = message;
+    feedbackEl.className = `admin-feedback ${
+      type === "error" ? "is-error" : "is-success"
+    }`;
+    feedbackEl.hidden = false;
+    feedbackTimer = window.setTimeout(() => {
+      feedbackEl.hidden = true;
+    }, 5500);
+  };
+
+  const to24HourTimeValue = (rawVal) => {
+    const trimmed = String(rawVal || "").trim();
+    if (!trimmed || trimmed === "--:--") return "";
+    const match = trimmed.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+    if (!match) return "";
+    let hours = Number(match[1]);
+    const mins = Number(match[2]);
+    if (mins < 0 || mins > 59) return "";
+    const meridiem = match[3] ? match[3].toUpperCase() : "";
+    if (meridiem === "PM" && hours >= 1 && hours < 12) hours += 12;
+    if (meridiem === "AM" && hours === 12) hours = 0;
+    if (hours < 0 || hours > 23) return "";
+    return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+  };
+
+  const format24HourTo12Hour = (raw24) => {
+    const trimmed = String(raw24 || "").trim();
+    if (!trimmed || trimmed === "--:--") return "--:--";
+    const match = trimmed.match(/^(\d{1,2}):(\d{2})$/);
+    if (!match) return "--:--";
+    const hours24 = Number(match[1]);
+    const mins = match[2];
+    if (hours24 < 0 || hours24 > 23) return "--:--";
+    const meridiem = hours24 >= 12 ? "PM" : "AM";
+    const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+    return `${String(hours12).padStart(2, "0")}:${mins} ${meridiem}`;
+  };
+
+  const createTimePickerControl = (initialVal, opts = {}) => {
+    const wrap = document.createElement("div");
+    wrap.className = "admin-time-picker-group";
+
+    const input = document.createElement("input");
+    input.type = "time";
+    if (opts.id) input.id = opts.id;
+    if (opts.name) input.name = opts.name;
+    input.setAttribute("aria-label", opts.ariaLabel || "Select time");
+    input.value = to24HourTimeValue(initialVal);
+
+    const preview = document.createElement("span");
+    preview.className = "admin-time-12h-preview";
+    preview.textContent = format24HourTo12Hour(input.value);
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "admin-time-clear-btn";
+    clearBtn.textContent = "Clear";
+
+    const syncPreview = () => {
+      preview.textContent = format24HourTo12Hour(input.value);
+    };
+
+    input.addEventListener("input", syncPreview);
+    input.addEventListener("change", syncPreview);
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      syncPreview();
+    });
+
+    wrap.appendChild(input);
+    wrap.appendChild(preview);
+    wrap.appendChild(clearBtn);
+
+    return {
+      wrap,
+      input,
+      preview,
+      getValue: () => format24HourTo12Hour(input.value),
+      setValue: (newVal) => {
+        input.value = to24HourTimeValue(newVal);
+        syncPreview();
+      },
+    };
+  };
+
+  const createJamaatRowEl = (container, labelVal = "", timeVal = "") => {
+    const row = document.createElement("div");
+    row.className = "admin-jamaat-row";
+
+    const labelInput = document.createElement("input");
+    labelInput.type = "text";
+    labelInput.maxLength = 40;
+    labelInput.required = true;
+    labelInput.placeholder = "Jamaat Label (e.g. 1st Jamaat)";
+    labelInput.value = labelVal;
+    labelInput.setAttribute("data-jamaat-field", "label");
+
+    const timeCtrl = createTimePickerControl(timeVal, {
+      ariaLabel: "Jamaat Time Picker",
+    });
+    timeCtrl.input.setAttribute("data-jamaat-field", "time");
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "admin-remove-jamaat-btn";
+    removeBtn.textContent = "Remove";
+    removeBtn.addEventListener("click", () => {
+      if (container.children.length > 1) {
+        row.remove();
+      } else {
+        showFeedback("Each prayer container requires at least 1 Jamaat.", "error");
+      }
+    });
+
+    row.appendChild(labelInput);
+    row.appendChild(timeCtrl.wrap);
+    row.appendChild(removeBtn);
+    container.appendChild(row);
+  };
+
+  const readJamaatsFromContainer = (container) => {
+    const rows = Array.from(container.querySelectorAll(".admin-jamaat-row"));
+    return rows.map((row) => {
+      const label = row.querySelector('[data-jamaat-field="label"]')?.value.trim() || "Jamaat";
+      const raw24 = row.querySelector('[data-jamaat-field="time"]')?.value || "";
+      return {
+        label,
+        time: format24HourTo12Hour(raw24),
+      };
+    });
+  };
+
+  const newPrayerAdhanInput = document.getElementById("new-prayer-adhan");
+  const newPrayerAdhanPreview = document.getElementById("new-prayer-adhan-preview");
+  const newPrayerAdhanClear = document.getElementById("new-prayer-adhan-clear");
+  const syncNewPrayerAdhanPreview = () => {
+    if (newPrayerAdhanPreview && newPrayerAdhanInput) {
+      newPrayerAdhanPreview.textContent = format24HourTo12Hour(newPrayerAdhanInput.value);
+    }
+  };
+  if (newPrayerAdhanInput) {
+    newPrayerAdhanInput.addEventListener("input", syncNewPrayerAdhanPreview);
+    newPrayerAdhanInput.addEventListener("change", syncNewPrayerAdhanPreview);
+  }
+  if (newPrayerAdhanClear && newPrayerAdhanInput) {
+    newPrayerAdhanClear.addEventListener("click", () => {
+      newPrayerAdhanInput.value = "";
+      syncNewPrayerAdhanPreview();
+    });
+  }
+
+  const resetNewPrayerForm = () => {
+    if (!newPrayerForm || !newPrayerJamaatsRows) return;
+    newPrayerForm.reset();
+    if (newPrayerAdhanInput) newPrayerAdhanInput.value = "";
+    syncNewPrayerAdhanPreview();
+    const orderEl = document.getElementById("new-prayer-order");
+    if (orderEl) orderEl.value = String(livePrayers.length + 1);
+    newPrayerJamaatsRows.replaceChildren();
+    createJamaatRowEl(newPrayerJamaatsRows, "1st Jamaat", "");
+  };
+
+  const isEditingInside = (container) => {
+    const active = document.activeElement;
+    if (!container || !active || !container.contains(active)) return false;
+    return ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName);
+  };
+
+  const renderAdminPrayersEditor = () => {
+    if (!prayersListEl || !currentAdminUser) return;
+    if (isEditingInside(prayersListEl)) return;
+
+    prayersListEl.replaceChildren();
+    const sorted = [...livePrayers].sort(
+      (a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0)
+    );
+
+    sorted.forEach((prayer) => {
+      const form = document.createElement("form");
+      form.className = "admin-card";
+
+      const head = document.createElement("div");
+      head.className = "admin-card-head";
+      const h3 = document.createElement("h3");
+      h3.textContent = prayer.name || "Prayer";
+      const badge = document.createElement("span");
+      badge.className = "admin-card-badge";
+      badge.textContent = String(prayer.category || "daily").toUpperCase();
+      head.appendChild(h3);
+      head.appendChild(badge);
+      form.appendChild(head);
+
+      const grid = document.createElement("div");
+      grid.className = "admin-form-grid";
+
+      const makeField = (labelText, type, val, opts = {}) => {
+        const wrap = document.createElement("div");
+        wrap.className = "form-field";
+        const label = document.createElement("label");
+        const inputId = `prayer-${prayer.id}-${opts.key}`;
+        label.setAttribute("for", inputId);
+        label.textContent = labelText;
+
+        let ctrl;
+        if (type === "select") {
+          ctrl = document.createElement("select");
+          [
+            ["daily", "Daily Salah"],
+            ["jummah", "Jummah"],
+            ["eid", "Eid"],
+            ["special", "Special Prayer"],
+          ].forEach(([optVal, optText]) => {
+            const option = document.createElement("option");
+            option.value = optVal;
+            option.textContent = optText;
+            if (optVal === val) option.selected = true;
+            ctrl.appendChild(option);
+          });
+        } else {
+          ctrl = document.createElement("input");
+          ctrl.type = type;
+          ctrl.value = val ?? "";
+          if (opts.maxLength) ctrl.maxLength = opts.maxLength;
+          if (opts.required) ctrl.required = true;
+          if (opts.min !== undefined) ctrl.min = String(opts.min);
+          if (opts.max !== undefined) ctrl.max = String(opts.max);
+        }
+        ctrl.id = inputId;
+        ctrl.name = opts.key;
+        wrap.appendChild(label);
+        wrap.appendChild(ctrl);
+        return { wrap, ctrl };
+      };
+
+      const nameField = makeField("Prayer Name *", "text", prayer.name, { key: "name", maxLength: 60, required: true });
+      const arabicField = makeField("Arabic Name", "text", prayer.arabicLabel || "", { key: "arabic", maxLength: 60 });
+      const catField = makeField("Category", "select", prayer.category || "daily", { key: "category" });
+
+      const adhanWrap = document.createElement("div");
+      adhanWrap.className = "form-field";
+      const adhanLabel = document.createElement("label");
+      const adhanInputId = `prayer-${prayer.id}-adhan`;
+      adhanLabel.setAttribute("for", adhanInputId);
+      adhanLabel.textContent = "Adhan / Khutbah Time";
+      const adhanCtrl = createTimePickerControl(prayer.adhan || "--:--", {
+        id: adhanInputId,
+        name: "adhan",
+        ariaLabel: `${prayer.name || "Prayer"} Adhan Time Picker`,
+      });
+      adhanWrap.appendChild(adhanLabel);
+      adhanWrap.appendChild(adhanCtrl.wrap);
+
+      const orderField = makeField("Display Order", "number", prayer.sortOrder ?? 1, { key: "order", min: 0, max: 1000 });
+
+      grid.appendChild(nameField.wrap);
+      grid.appendChild(arabicField.wrap);
+      grid.appendChild(catField.wrap);
+      grid.appendChild(adhanWrap);
+      grid.appendChild(orderField.wrap);
+      form.appendChild(grid);
+
+      const jamaatBox = document.createElement("div");
+      jamaatBox.className = "admin-jamaat-box";
+
+      const jamaatHead = document.createElement("div");
+      jamaatHead.className = "admin-jamaat-head";
+
+      const jamaatTitle = document.createElement("span");
+      jamaatTitle.className = "admin-jamaat-title";
+      jamaatTitle.textContent = "Jamaat Timings Inside This Container";
+
+      const addJamaatBtn = document.createElement("button");
+      addJamaatBtn.type = "button";
+      addJamaatBtn.className = "admin-mini-btn";
+      addJamaatBtn.textContent = "+ Add Jamaat";
+
+      jamaatHead.appendChild(jamaatTitle);
+      jamaatHead.appendChild(addJamaatBtn);
+
+      const jamaatRows = document.createElement("div");
+      jamaatRows.className = "admin-jamaat-rows";
+
+      const existingJamaats =
+        Array.isArray(prayer.jamaats) && prayer.jamaats.length > 0
+          ? prayer.jamaats
+          : [{ label: "Jamaat", time: "--:--" }];
+      existingJamaats.forEach((j) =>
+        createJamaatRowEl(jamaatRows, j.label || "Jamaat", j.time || "--:--")
+      );
+
+      addJamaatBtn.addEventListener("click", () => {
+        const count = jamaatRows.children.length;
+        if (count >= 6) {
+          showFeedback("Maximum 6 Jamaats allowed inside a single prayer container.", "error");
+          return;
+        }
+        createJamaatRowEl(jamaatRows, `Jamaat ${count + 1}`, "");
+      });
+
+      jamaatBox.appendChild(jamaatHead);
+      jamaatBox.appendChild(jamaatRows);
+      form.appendChild(jamaatBox);
+
+      const actions = document.createElement("div");
+      actions.className = "admin-card-actions";
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "submit";
+      saveBtn.className = "btn btn-emerald";
+      saveBtn.textContent = "Save Prayer";
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "admin-btn-danger";
+      deleteBtn.textContent = "Delete Prayer";
+
+      let deleteConfirmArmed = false;
+      deleteBtn.addEventListener("click", async () => {
+        if (!deleteConfirmArmed) {
+          deleteConfirmArmed = true;
+          deleteBtn.classList.add("is-confirming");
+          deleteBtn.textContent = "Click Again to Confirm Delete";
+          window.setTimeout(() => {
+            deleteConfirmArmed = false;
+            deleteBtn.classList.remove("is-confirming");
+            deleteBtn.textContent = "Delete Prayer";
+          }, 4000);
+          return;
+        }
+
+        try {
+          deleteBtn.disabled = true;
+          await deletePrayerItem(prayer.id);
+          showFeedback(`"${prayer.name}" deleted from prayer schedule.`);
+        } catch (err) {
+          showFeedback(formatAdminError(err), "error");
+          deleteBtn.disabled = false;
+        }
+      });
+
+      actions.appendChild(saveBtn);
+      actions.appendChild(deleteBtn);
+      form.appendChild(actions);
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          saveBtn.disabled = true;
+          await savePrayerItem(prayer.id, {
+            name: nameField.ctrl.value,
+            arabicLabel: arabicField.ctrl.value,
+            category: catField.ctrl.value,
+            adhan: adhanCtrl.getValue(),
+            sortOrder: Number(orderField.ctrl.value),
+            jamaats: readJamaatsFromContainer(jamaatRows),
+          });
+          showFeedback(`Saved "${nameField.ctrl.value}" schedule.`);
+        } catch (err) {
+          showFeedback(formatAdminError(err), "error");
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
+
+      prayersListEl.appendChild(form);
+    });
+  };
+
+  const renderAdminLeadershipEditor = () => {
+    if (!leadershipListEl || !currentAdminUser) return;
+    if (isEditingInside(leadershipListEl)) return;
+
+    leadershipListEl.replaceChildren();
+    const sorted = [...liveLeadership].sort(
+      (a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0)
+    );
+
+    sorted.forEach((member) => {
+      const form = document.createElement("form");
+      form.className = "admin-card";
+
+      const head = document.createElement("div");
+      head.className = "admin-card-head";
+      const h3 = document.createElement("h3");
+      h3.textContent = member.name || "Masjid Leadership";
+      const badge = document.createElement("span");
+      badge.className = "admin-card-badge";
+      badge.textContent = member.id === "moazzin" ? "MOAZZIN SAHAB" : "MOULANA SAHAB";
+      head.appendChild(h3);
+      head.appendChild(badge);
+      form.appendChild(head);
+
+      const grid = document.createElement("div");
+      grid.className = "admin-form-grid";
+
+      const makeInput = (labelText, key, val, options = {}) => {
+        const wrap = document.createElement("div");
+        wrap.className = options.span ? "form-field admin-field-span" : "form-field";
+        const label = document.createElement("label");
+        const id = `leader-${member.id}-${key}`;
+        label.setAttribute("for", id);
+        label.textContent = labelText;
+
+        const ctrl =
+          options.textarea
+            ? document.createElement("textarea")
+            : document.createElement("input");
+        ctrl.id = id;
+        if (options.textarea) {
+          ctrl.rows = 3;
+        } else {
+          ctrl.type = "text";
+        }
+        ctrl.value = val ?? "";
+        ctrl.maxLength = options.maxLength || 120;
+        ctrl.required = options.required !== false;
+
+        wrap.appendChild(label);
+        wrap.appendChild(ctrl);
+        return { wrap, ctrl };
+      };
+
+      const roleCtrl = makeInput("Role Heading *", "roleTitle", member.roleTitle, { maxLength: 80 });
+      const nameCtrl = makeInput("Full Name *", "name", member.name, { maxLength: 80 });
+      const ageCtrl = makeInput("Age *", "age", member.age, { maxLength: 30 });
+      const dutyCtrl = makeInput("Service / Responsibility *", "duty", member.duty || member.service, { maxLength: 80 });
+      const photoCtrl = makeInput("Portrait Image URL (Circular Frame)", "photoUrl", member.photoUrl, { maxLength: 500, span: true, required: false });
+      const bioCtrl = makeInput("Short Bio Description *", "bio", member.bio, { maxLength: 400, textarea: true, span: true });
+
+      grid.appendChild(roleCtrl.wrap);
+      grid.appendChild(nameCtrl.wrap);
+      grid.appendChild(ageCtrl.wrap);
+      grid.appendChild(dutyCtrl.wrap);
+      grid.appendChild(photoCtrl.wrap);
+      grid.appendChild(bioCtrl.wrap);
+      form.appendChild(grid);
+
+      const defaultImg = String(member.id || "").includes("moazzin")
+        ? "/src/assets/images/masjid_muezzin_portrait_1796403514255.jpg"
+        : "/src/assets/images/masjid_imam_portrait_1796403513034.jpg";
+      const previewRow = document.createElement("div");
+      previewRow.className = "admin-leader-preview";
+      const avatarBox = document.createElement("div");
+      avatarBox.className = "admin-leader-avatar";
+      const previewImg = document.createElement("img");
+      previewImg.src = sanitizeImageSrc(member.photoUrl, defaultImg);
+      previewImg.alt = member.name || "Circular portrait preview";
+      previewImg.referrerPolicy = "no-referrer";
+      previewImg.addEventListener("error", () => {
+        const resolvedDefault = new URL(defaultImg, window.location.href).href;
+        if (previewImg.src !== resolvedDefault) {
+          previewImg.src = defaultImg;
+        }
+      });
+      avatarBox.appendChild(previewImg);
+      const previewMeta = document.createElement("div");
+      previewMeta.className = "admin-leader-preview-meta";
+      const previewTitle = document.createElement("strong");
+      previewTitle.textContent = "Circular Portrait Preview";
+      const previewHint = document.createElement("span");
+      previewHint.textContent = "Displayed in circle shape on the User Portal Home & About pages.";
+      previewMeta.appendChild(previewTitle);
+      previewMeta.appendChild(previewHint);
+      previewRow.appendChild(avatarBox);
+      previewRow.appendChild(previewMeta);
+      form.insertBefore(previewRow, grid);
+
+      photoCtrl.ctrl.addEventListener("input", () => {
+        previewImg.src = sanitizeImageSrc(photoCtrl.ctrl.value, defaultImg);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "admin-card-actions";
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "submit";
+      saveBtn.className = "btn btn-emerald";
+      saveBtn.textContent = "Save Profile";
+      actions.appendChild(saveBtn);
+      form.appendChild(actions);
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          saveBtn.disabled = true;
+          await saveLeadershipProfile(member.id, {
+            roleTitle: roleCtrl.ctrl.value,
+            name: nameCtrl.ctrl.value,
+            age: ageCtrl.ctrl.value,
+            duty: dutyCtrl.ctrl.value,
+            photoUrl: photoCtrl.ctrl.value,
+            bio: bioCtrl.ctrl.value,
+            sortOrder: member.sortOrder ?? 1,
+          });
+          showFeedback(`Updated profile for "${nameCtrl.ctrl.value}".`);
+        } catch (err) {
+          showFeedback(formatAdminError(err), "error");
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
+
+      leadershipListEl.appendChild(form);
+    });
+  };
+
+  const populateContactEditor = () => {
+    if (!contactForm || !currentAdminUser) return;
+    if (isEditingInside(contactForm)) return;
+
+    const mapVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val || "";
+    };
+    mapVal("admin-contact-address", liveSiteSettings.address);
+    mapVal("admin-contact-whatsapp", liveSiteSettings.whatsappNumber);
+    mapVal("admin-contact-email", liveSiteSettings.email);
+    mapVal("admin-contact-maps", liveSiteSettings.googleMapsUrl);
+    mapVal("admin-social-facebook", liveSiteSettings.facebookUrl);
+    mapVal("admin-social-instagram", liveSiteSettings.instagramUrl);
+    mapVal("admin-social-youtube", liveSiteSettings.youtubeUrl);
+  };
+
+  const renderAdminUsersList = () => {
+    if (!usersListEl) return;
+    usersListEl.replaceChildren();
+
+    const primaryCard = document.createElement("div");
+    primaryCard.className = "admin-card admin-user-card";
+    const pMeta = document.createElement("div");
+    pMeta.className = "admin-user-meta";
+    const pStrong = document.createElement("strong");
+    pStrong.textContent = "Primary Masjid Owner";
+    const pSpan = document.createElement("span");
+    pSpan.textContent = `${PRIMARY_ADMIN_EMAIL} (Built-in Admin)`;
+    pMeta.appendChild(pStrong);
+    pMeta.appendChild(pSpan);
+    primaryCard.appendChild(pMeta);
+    usersListEl.appendChild(primaryCard);
+
+    cachedAdminUsers.forEach((adminEntry) => {
+      const card = document.createElement("div");
+      card.className = "admin-card admin-user-card";
+
+      const meta = document.createElement("div");
+      meta.className = "admin-user-meta";
+      const labelEl = document.createElement("strong");
+      labelEl.textContent = adminEntry.label || "Moazzin / Admin";
+      const subEl = document.createElement("span");
+      subEl.textContent = `UID: ${adminEntry.uid}${adminEntry.email ? ` · ${adminEntry.email}` : ""}`;
+      meta.appendChild(labelEl);
+      meta.appendChild(subEl);
+      card.appendChild(meta);
+
+      if (adminEntry.uid === currentAdminUser?.uid) {
+        const selfBadge = document.createElement("span");
+        selfBadge.className = "admin-card-badge";
+        selfBadge.textContent = "Current Session";
+        card.appendChild(selfBadge);
+      } else {
+        const revokeBtn = document.createElement("button");
+        revokeBtn.type = "button";
+        revokeBtn.className = "admin-btn-danger";
+        revokeBtn.textContent = "Revoke Access";
+
+        let armed = false;
+        revokeBtn.addEventListener("click", async () => {
+          if (!armed) {
+            armed = true;
+            revokeBtn.classList.add("is-confirming");
+            revokeBtn.textContent = "Click Again to Revoke";
+            window.setTimeout(() => {
+              armed = false;
+              revokeBtn.classList.remove("is-confirming");
+              revokeBtn.textContent = "Revoke Access";
+            }, 4000);
+            return;
+          }
+          try {
+            revokeBtn.disabled = true;
+            await removeAdminUser(adminEntry.uid);
+            showFeedback(`Removed admin access for ${adminEntry.label || adminEntry.uid}.`);
+          } catch (err) {
+            showFeedback(formatAdminError(err), "error");
+            revokeBtn.disabled = false;
+          }
+        });
+
+        card.appendChild(revokeBtn);
+      }
+
+      usersListEl.appendChild(card);
+    });
+  };
+
+  refreshAdminEditorsCallback = (section) => {
+    if (!currentAdminUser) return;
+    if (!section || section === "prayers") renderAdminPrayersEditor();
+    if (!section || section === "leadership") renderAdminLeadershipEditor();
+    if (!section || section === "contact") populateContactEditor();
+  };
+
+  // Tab switching
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetTab = btn.getAttribute("data-admin-tab");
+      if (!targetTab || !tabPanels[targetTab]) return;
+
+      tabBtns.forEach((b) => {
+        const isMatch = b === btn;
+        b.classList.toggle("is-active", isMatch);
+        b.setAttribute("aria-selected", String(isMatch));
+      });
+
+      Object.entries(tabPanels).forEach(([key, panel]) => {
+        if (!panel) return;
+        const isMatch = key === targetTab;
+        panel.hidden = !isMatch;
+        panel.classList.toggle("is-active", isMatch);
+      });
+    });
+  });
+
+  // Add Prayer toggle & preset wiring
+  if (addPrayerToggleBtn && newPrayerForm) {
+    resetNewPrayerForm();
+    addPrayerToggleBtn.addEventListener("click", () => {
+      const willShow = newPrayerForm.hidden;
+      newPrayerForm.hidden = !willShow;
+      if (willShow) {
+        resetNewPrayerForm();
+        document.getElementById("new-prayer-name")?.focus();
+      }
+    });
+  }
+
+  if (newPrayerCancelBtn && newPrayerForm) {
+    newPrayerCancelBtn.addEventListener("click", () => {
+      newPrayerForm.hidden = true;
+    });
+  }
+
+  if (newPrayerAddJamaatBtn && newPrayerJamaatsRows) {
+    newPrayerAddJamaatBtn.addEventListener("click", () => {
+      const count = newPrayerJamaatsRows.children.length;
+      if (count >= 6) {
+        showFeedback("Maximum 6 Jamaats allowed inside one prayer container.", "error");
+        return;
+      }
+      createJamaatRowEl(newPrayerJamaatsRows, `Jamaat ${count + 1}`, "");
+    });
+  }
+
+  const presetButtons = Array.from(document.querySelectorAll("[data-prayer-preset]"));
+  presetButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = btn.getAttribute("data-prayer-preset");
+      const nameEl = document.getElementById("new-prayer-name");
+      const arabicEl = document.getElementById("new-prayer-arabic");
+      const catEl = document.getElementById("new-prayer-category");
+      const adhanEl = document.getElementById("new-prayer-adhan");
+      const orderEl = document.getElementById("new-prayer-order");
+      if (!nameEl || !arabicEl || !catEl || !adhanEl || !newPrayerJamaatsRows) return;
+
+      newPrayerJamaatsRows.replaceChildren();
+      if (preset === "jummah") {
+        nameEl.value = "Jummah";
+        arabicEl.value = "الجُمُعَة";
+        catEl.value = "jummah";
+        adhanEl.value = "13:00";
+        if (orderEl) orderEl.value = "6";
+        createJamaatRowEl(newPrayerJamaatsRows, "1st Jamaat", "01:30 PM");
+        createJamaatRowEl(newPrayerJamaatsRows, "2nd Jamaat", "02:15 PM");
+      } else if (preset === "eid-ul-fitr") {
+        nameEl.value = "Eid-ul-Fitr";
+        arabicEl.value = "عِيد الفِطْر";
+        catEl.value = "eid";
+        adhanEl.value = "07:00";
+        if (orderEl) orderEl.value = "7";
+        createJamaatRowEl(newPrayerJamaatsRows, "1st Jamaat", "07:30 AM");
+        createJamaatRowEl(newPrayerJamaatsRows, "2nd Jamaat", "08:30 AM");
+      } else if (preset === "eid-ul-adha") {
+        nameEl.value = "Eid-ul-Adha";
+        arabicEl.value = "عِيد الأَضْحَى";
+        catEl.value = "eid";
+        adhanEl.value = "07:00";
+        if (orderEl) orderEl.value = "8";
+        createJamaatRowEl(newPrayerJamaatsRows, "1st Jamaat", "07:30 AM");
+        createJamaatRowEl(newPrayerJamaatsRows, "2nd Jamaat", "08:30 AM");
+      }
+      syncNewPrayerAdhanPreview();
+    });
+  });
+
+  if (newPrayerForm) {
+    newPrayerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = newPrayerForm.querySelector('button[type="submit"]');
+      const nameVal = document.getElementById("new-prayer-name")?.value || "";
+      const arabicVal = document.getElementById("new-prayer-arabic")?.value || "";
+      const catVal = document.getElementById("new-prayer-category")?.value || "special";
+      const adhan24Val = document.getElementById("new-prayer-adhan")?.value || "";
+      const adhanVal = format24HourTo12Hour(adhan24Val);
+      const orderVal = document.getElementById("new-prayer-order")?.value || "6";
+
+      try {
+        if (submitBtn) submitBtn.disabled = true;
+        await savePrayerItem(null, {
+          name: nameVal,
+          arabicLabel: arabicVal,
+          category: catVal,
+          adhan: adhanVal,
+          sortOrder: Number(orderVal),
+          jamaats: readJamaatsFromContainer(newPrayerJamaatsRows),
+        });
+        newPrayerForm.hidden = true;
+        resetNewPrayerForm();
+        showFeedback(`Added "${nameVal}" to Masjid prayer schedule.`);
+      } catch (err) {
+        showFeedback(formatAdminError(err), "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  // Contact / Maps / Social form
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      try {
+        if (submitBtn) submitBtn.disabled = true;
+        await saveSiteSettings({
+          address: document.getElementById("admin-contact-address")?.value,
+          whatsappNumber: document.getElementById("admin-contact-whatsapp")?.value,
+          email: document.getElementById("admin-contact-email")?.value,
+          googleMapsUrl: document.getElementById("admin-contact-maps")?.value,
+          facebookUrl: document.getElementById("admin-social-facebook")?.value,
+          instagramUrl: document.getElementById("admin-social-instagram")?.value,
+          youtubeUrl: document.getElementById("admin-social-youtube")?.value,
+        });
+        showFeedback("Saved Masjid contact details, Google Maps link, and social channels.");
+      } catch (err) {
+        showFeedback(formatAdminError(err), "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  // Add Admin user form
+  if (addUserForm) {
+    addUserForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = addUserForm.querySelector('button[type="submit"]');
+      const uidInput = document.getElementById("admin-new-uid");
+      const labelInput = document.getElementById("admin-new-label");
+      const emailInput = document.getElementById("admin-new-email");
+      try {
+        if (submitBtn) submitBtn.disabled = true;
+        await authorizeAdminUser({
+          uid: uidInput?.value,
+          label: labelInput?.value,
+          email: emailInput?.value,
+        });
+        addUserForm.reset();
+        showFeedback("Authorized new Masjid admin access successfully.");
+      } catch (err) {
+        showFeedback(formatAdminError(err), "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  // Sign In / Sign Out / UID copy
+  if (signInBtn) {
+    signInBtn.addEventListener("click", async () => {
+      if (authErrorEl) authErrorEl.hidden = true;
+      try {
+        signInBtn.disabled = true;
+        await signInWithGoogleAdmin();
+      } catch (err) {
+        if (authErrorEl) {
+          authErrorEl.textContent = formatAdminError(err);
+          authErrorEl.hidden = false;
+        }
+      } finally {
+        signInBtn.disabled = false;
+      }
+    });
+  }
+
+  const handleSignOut = async () => {
+    try {
+      await signOutAdmin();
+    } catch (err) {
+      showFeedback(formatAdminError(err), "error");
+    }
+  };
+  if (signOutBtn) signOutBtn.addEventListener("click", handleSignOut);
+  if (pendingSignOutBtn) pendingSignOutBtn.addEventListener("click", handleSignOut);
+
+  if (copyUidBtn && pendingUidEl) {
+    copyUidBtn.addEventListener("click", async () => {
+      const uidText = pendingUidEl.textContent || "";
+      if (!uidText) return;
+      try {
+        await navigator.clipboard.writeText(uidText);
+        copyUidBtn.textContent = "UID Copied";
+        window.setTimeout(() => {
+          copyUidBtn.textContent = "Copy UID";
+        }, 2200);
+      } catch {
+        // Clipboard API fallback ignored
+      }
+    });
+  }
+
+  watchAuthState(async (user) => {
+    if (unsubAdminUsers) {
+      unsubAdminUsers();
+      unsubAdminUsers = null;
+    }
+    currentAdminUser = null;
+
+    if (!user) {
+      authCard.hidden = false;
+      if (pendingCard) pendingCard.hidden = true;
+      workspace.hidden = true;
+      return;
+    }
+
+    let isAuthorized = false;
+    try {
+      isAuthorized = await checkIsAuthorizedAdmin(user);
+    } catch (err) {
+      if (authErrorEl) {
+        authErrorEl.textContent = formatAdminError(err);
+        authErrorEl.hidden = false;
+      }
+    }
+
+    if (!isAuthorized) {
+      authCard.hidden = true;
+      workspace.hidden = true;
+      if (pendingCard) {
+        if (pendingEmailEl) pendingEmailEl.textContent = user.email || "Google User";
+        if (pendingUidEl) pendingUidEl.textContent = user.uid;
+        pendingCard.hidden = false;
+      }
+      return;
+    }
+
+    currentAdminUser = user;
+    authCard.hidden = true;
+    if (pendingCard) pendingCard.hidden = true;
+    workspace.hidden = false;
+
+    if (userEmailEl) userEmailEl.textContent = user.email || "";
+    if (userRoleEl) {
+      userRoleEl.textContent =
+        user.email === PRIMARY_ADMIN_EMAIL
+          ? "Primary Masjid Admin"
+          : "Authorized Moazzin / Admin";
+    }
+
+    try {
+      await ensureInitialFirestoreSeed(user);
+    } catch (err) {
+      showFeedback(formatAdminError(err), "error");
+    }
+
+    renderAdminPrayersEditor();
+    renderAdminLeadershipEditor();
+    populateContactEditor();
+
+    unsubAdminUsers = subscribeAdminUsers(
+      (list) => {
+        cachedAdminUsers = list;
+        renderAdminUsersList();
+      },
+      (err) => {
+        showFeedback(formatAdminError(err), "error");
+      }
+    );
+  });
+}
+
+
+
+let livePrayers = DEFAULT_PRAYERS.map((p) => ({ ...p, jamaats: p.jamaats.map((j) => ({ ...j })) }));
+let liveLeadership = DEFAULT_LEADERSHIP.map((m) => ({ ...m }));
+let liveSiteSettings = { ...DEFAULT_SITE_SETTINGS };
+let refreshAdminEditorsCallback = null;
+
+function bootstrapAdminPortal() {
+  const header = document.getElementById("site-header");
+  const backToTopBtn = document.getElementById("back-to-top");
+  const yearEl = document.getElementById("current-year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  const updateScroll = () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle("is-scrolled", y > 40);
+    if (backToTopBtn) backToTopBtn.classList.toggle("is-visible", y > 320);
+  };
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  subscribePublicMasjidData({
+    onPrayers: (list) => {
+      livePrayers =
+        Array.isArray(list) && list.length > 0
+          ? list
+          : DEFAULT_PRAYERS.map((p) => ({ ...p, jamaats: p.jamaats.map((j) => ({ ...j })) }));
+      if (typeof refreshAdminEditorsCallback === "function") refreshAdminEditorsCallback("prayers");
+    },
+    onLeadership: (list) => {
+      liveLeadership =
+        Array.isArray(list) && list.length > 0
+          ? list
+          : DEFAULT_LEADERSHIP.map((m) => ({ ...m }));
+      if (typeof refreshAdminEditorsCallback === "function") refreshAdminEditorsCallback("leadership");
+    },
+    onSiteSettings: (settings) => {
+      liveSiteSettings = { ...DEFAULT_SITE_SETTINGS, ...(settings || {}) };
+      if (typeof refreshAdminEditorsCallback === "function") refreshAdminEditorsCallback("contact");
+    },
+  });
+
+  initAdminPanel();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootstrapAdminPortal);
+} else {
+  bootstrapAdminPortal();
+}
+
+    </script>
+  </body>
+</html>
