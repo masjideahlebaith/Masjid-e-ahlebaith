@@ -9,7 +9,7 @@
       content="Moazzin & Admin Portal for Masjid-E-Ahle Bait. Manage daily prayers, Jummah & Eid multi-Jamaat timings, Imam & Moazzin profiles, and Masjid contact links."
     />
     <meta name="theme-color" content="#064E3B" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -1459,7 +1459,7 @@ body.has-navigated .app-page.is-active {
 
     <header id="site-header" class="site-header">
       <div class="container nav-container">
-        <a href="./user.html" class="brand-link" aria-label="Masjid-E-Ahle Bait User Portal">
+        <a href="user.html" class="brand-link" aria-label="Masjid-E-Ahle Bait User Portal">
           <svg
             class="brand-emblem"
             viewBox="0 0 40 40"
@@ -1486,7 +1486,7 @@ body.has-navigated .app-page.is-active {
         </a>
 
         <div class="header-actions">
-          <a href="./user.html" class="btn btn-gold">
+          <a href="user.html" class="btn btn-gold">
             <span>View User Portal</span>
           </a>
         </div>
@@ -1497,7 +1497,7 @@ body.has-navigated .app-page.is-active {
       <div class="page-hero-strip">
         <div class="page-hero-media" aria-hidden="true">
           <img
-            src="/src/assets/images/masjid-exterior-sky.png"
+            src="src/assets/images/masjid-exterior-sky.png"
             alt=""
             class="page-hero-img"
             referrerpolicy="no-referrer"
@@ -1506,7 +1506,7 @@ body.has-navigated .app-page.is-active {
         </div>
         <div class="container page-hero-content">
           <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="./user.html">User Portal</a>
+            <a href="user.html">User Portal</a>
             <span aria-hidden="true">/</span>
             <span>Moazzin</span>
           </nav>
@@ -1813,7 +1813,7 @@ body.has-navigated .app-page.is-active {
       <div class="container footer-container">
         <div class="footer-top">
           <div class="footer-brand-col">
-            <a href="./user.html" class="footer-brand-link">
+            <a href="user.html" class="footer-brand-link">
               <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M20 4C11.163 4 4 11.163 4 20V35H36V20C36 11.163 28.837 4 20 4Z" stroke="#D9C49A" stroke-width="1.5" />
                 <path d="M20 9.5C14.753 9.5 10.5 13.753 10.5 19V35H29.5V19C29.5 13.753 25.247 9.5 20 9.5Z" stroke="#C6A15B" stroke-width="1.25" />
@@ -1828,10 +1828,10 @@ body.has-navigated .app-page.is-active {
           <div class="footer-links-col">
             <h3 class="footer-heading">Portals</h3>
             <ul class="footer-links-list">
-              <li><a href="./index.html">Home (index.html)</a></li>
-              <li><a href="./user.html">User Portal (user.html)</a></li>
-              <li><a href="./user.html#prayer-times">Prayer Schedule</a></li>
-              <li><a href="./user.html#contact">Contact Page</a></li>
+              <li><a href="index.html">Home (index.html)</a></li>
+              <li><a href="user.html">User Portal (user.html)</a></li>
+              <li><a href="user.html#prayer-times">Prayer Schedule</a></li>
+              <li><a href="user.html#contact">Contact Page</a></li>
             </ul>
           </div>
         </div>
@@ -1963,7 +1963,7 @@ const DEFAULT_LEADERSHIP = [
     age: "44 Years",
     duty: "Daily Salah & Jummah",
     bio: "Leads the five daily congregational prayers and Friday sermons while guiding community families and youth in Qur'anic studies and Islamic values.",
-    photoUrl: "/src/assets/images/masjid_imam_portrait_1796403513034.jpg",
+    photoUrl: "src/assets/images/masjid_imam_portrait_1796403513034.jpg",
     sortOrder: 1,
   },
   {
@@ -1973,7 +1973,7 @@ const DEFAULT_LEADERSHIP = [
     age: "32 Years",
     duty: "Five Daily Adhans",
     bio: "Calls the five daily Adhans with devotion and assists in maintaining the prayer hall, Qur'an recitation circles, and hospitality for worshippers.",
-    photoUrl: "/src/assets/images/masjid_muezzin_portrait_1796403514255.jpg",
+    photoUrl: "src/assets/images/masjid_muezzin_portrait_1796403514255.jpg",
     sortOrder: 2,
   },
 ];
@@ -2011,7 +2011,7 @@ function sanitizeHttpUrl(rawUrl) {
   const val = String(rawUrl || "").trim();
   if (!val) return "";
   try {
-    const parsed = new URL(val, window.location.origin);
+    const parsed = new URL(val, window.location.href);
     if (parsed.protocol === "http:" || parsed.protocol === "https:") {
       return parsed.href;
     }
@@ -2024,18 +2024,20 @@ function sanitizeHttpUrl(rawUrl) {
 function sanitizeImageSrc(rawUrl, fallbackUrl) {
   const val = String(rawUrl || "").trim();
   if (!val) return fallbackUrl;
-  const useProductionImages = String(fallbackUrl || "").startsWith("./images/");
-  if (val.startsWith("/src/assets/images/") || val.startsWith("./src/assets/images/")) {
+  const useProductionImages = /^(?:\.?\/)?images\//.test(String(fallbackUrl || ""));
+  const cleanSrcImg = val.replace(/^(?:\.?\/)?src\/assets\/images\//, "");
+  if (cleanSrcImg !== val) {
     return useProductionImages
-      ? "./images/" + val.replace(/^\.?\/src\/assets\/images\//, "")
-      : val;
+      ? "images/" + cleanSrcImg
+      : "src/assets/images/" + cleanSrcImg;
   }
-  if (val.startsWith("./images/") || val.startsWith("/images/")) {
+  const cleanProdImg = val.replace(/^(?:\.?\/)?images\//, "");
+  if (cleanProdImg !== val) {
     return useProductionImages
-      ? "./images/" + val.replace(/^\.?\/images\//, "")
-      : "/src/assets/images/" + val.replace(/^\.?\/images\//, "");
+      ? "images/" + cleanProdImg
+      : "src/assets/images/" + cleanProdImg;
   }
-  if (val.startsWith("/src/") || val.startsWith("./src/")) return val;
+  if (/^(?:\.?\/)?src\//.test(val)) return val.replace(/^\.?\/+/, "");
   return sanitizeHttpUrl(val) || fallbackUrl;
 }
 
@@ -2074,8 +2076,8 @@ function sanitizePrayerPayload(raw, uid) {
 
 function sanitizeLeadershipPayload(raw, uid, memberId = "") {
   const defaultPhoto = String(memberId || "").includes("moazzin")
-    ? "/src/assets/images/masjid_muezzin_portrait_1796403514255.jpg"
-    : "/src/assets/images/masjid_imam_portrait_1796403513034.jpg";
+    ? "src/assets/images/masjid_muezzin_portrait_1796403514255.jpg"
+    : "src/assets/images/masjid_imam_portrait_1796403513034.jpg";
   const roleTitle = clampStr(raw.roleTitle, 80);
   const name = clampStr(raw.name, 80);
   const age = clampStr(raw.age, 30);
@@ -2845,8 +2847,8 @@ function initAdminPanel() {
       form.appendChild(grid);
 
       const defaultImg = String(member.id || "").includes("moazzin")
-        ? "/src/assets/images/masjid_muezzin_portrait_1796403514255.jpg"
-        : "/src/assets/images/masjid_imam_portrait_1796403513034.jpg";
+        ? "src/assets/images/masjid_muezzin_portrait_1796403514255.jpg"
+        : "src/assets/images/masjid_imam_portrait_1796403513034.jpg";
       const previewRow = document.createElement("div");
       previewRow.className = "admin-leader-preview";
       const avatarBox = document.createElement("div");

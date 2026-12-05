@@ -47,17 +47,21 @@ export default defineConfig(() => {
           const usedImages = new Set<string>();
           const toProductionHtml = (rawHtml: string): string => {
             const converted = rawHtml.replace(
-              /\.?\/src\/assets\/images\/([a-zA-Z0-9_.-]+)/g,
+              /(?:\.?\/)?src\/assets\/images\/([a-zA-Z0-9_.-]+)/g,
               (_m, fileName: string) => {
                 usedImages.add(fileName);
-                return `./images/${fileName}`;
+                return `images/${fileName}`;
               }
             );
             return converted
-              .replaceAll('href="/icon.svg"', 'href="./icon.svg"')
-              .replaceAll('href="/apple-touch-icon.png"', 'href="./apple-touch-icon.png"')
-              .replaceAll('href="/manifest.webmanifest"', 'href="./manifest.webmanifest"')
-              .replaceAll('.register("/sw.js"', '.register("./sw.js"');
+              .replaceAll('href="./icon.svg"', 'href="icon.svg"')
+              .replaceAll('href="/icon.svg"', 'href="icon.svg"')
+              .replaceAll('href="./apple-touch-icon.png"', 'href="apple-touch-icon.png"')
+              .replaceAll('href="/apple-touch-icon.png"', 'href="apple-touch-icon.png"')
+              .replaceAll('href="./manifest.webmanifest"', 'href="manifest.webmanifest"')
+              .replaceAll('href="/manifest.webmanifest"', 'href="manifest.webmanifest"')
+              .replaceAll('.register("./sw.js"', '.register("sw.js"')
+              .replaceAll('.register("/sw.js"', '.register("sw.js"');
           };
 
           for (const htmlFile of ['index.html', 'user.html', 'admin.html']) {
@@ -92,25 +96,12 @@ export default defineConfig(() => {
 
           const srcManifest = path.resolve(publicDir, 'manifest.webmanifest');
           if (fs.existsSync(srcManifest)) {
-            const manifestRaw = fs.readFileSync(srcManifest, 'utf8')
-              .replaceAll('"/"', '"./"')
-              .replaceAll('"/pwa-', '"./pwa-')
-              .replaceAll('"/icon.svg"', '"./icon.svg"');
-            fs.writeFileSync(path.resolve(prodDir, 'manifest.webmanifest'), manifestRaw, 'utf8');
+            fs.copyFileSync(srcManifest, path.resolve(prodDir, 'manifest.webmanifest'));
           }
 
           const srcSw = path.resolve(publicDir, 'sw.js');
           if (fs.existsSync(srcSw)) {
-            const swRaw = fs.readFileSync(srcSw, 'utf8')
-              .replaceAll('"/"', '"./"')
-              .replaceAll('"/index.html"', '"./index.html"')
-              .replaceAll('"/user.html"', '"./user.html"')
-              .replaceAll('"/manifest.webmanifest"', '"./manifest.webmanifest"')
-              .replaceAll('"/icon.svg"', '"./icon.svg"')
-              .replaceAll('"/pwa-192x192.png"', '"./pwa-192x192.png"')
-              .replaceAll('"/pwa-512x512.png"', '"./pwa-512x512.png"')
-              .replaceAll('"/apple-touch-icon.png"', '"./apple-touch-icon.png"');
-            fs.writeFileSync(path.resolve(prodDir, 'sw.js'), swRaw, 'utf8');
+            fs.copyFileSync(srcSw, path.resolve(prodDir, 'sw.js'));
           }
         },
       },

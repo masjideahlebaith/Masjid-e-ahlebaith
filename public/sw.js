@@ -3,16 +3,15 @@
  * Provides app-shell caching and graceful offline support.
  */
 
-const CACHE_NAME = "masjid-ahle-bait-v7";
+const CACHE_NAME = "masjid-ahle-bait-v8";
 const APP_SHELL = [
-  "/",
-  "/index.html",
-  "/user.html",
-  "/manifest.webmanifest",
-  "/icon.svg",
-  "/pwa-192x192.png",
-  "/pwa-512x512.png",
-  "/apple-touch-icon.png",
+  "index.html",
+  "user.html",
+  "manifest.webmanifest",
+  "icon.svg",
+  "pwa-192x192.png",
+  "pwa-512x512.png",
+  "apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -60,7 +59,7 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request).then((res) => res || caches.match("/index.html"))
+          caches.match(request).then((res) => res || caches.match("index.html"))
         )
     );
     return;
